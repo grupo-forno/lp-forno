@@ -1,4 +1,8 @@
 import Image from "next/image";
+import { MarcasReveal } from "./marcas-reveal";
+import { FadingRays } from "./fading-rays";
+import { Navbar } from "./navbar";
+import { OrigemRays } from "./origem-rays";
 
 const gestao = [
   { t: "Equipes", d: "Pessoas treinadas no mesmo padrão sustentam a qualidade em cada unidade, da cozinha ao atendimento." },
@@ -16,16 +20,8 @@ export default function Home() {
   return (
     <>
       <a className="skip" href="#conteudo">Ir para o conteúdo</a>
-      <header className="top">
-        <a href="#inicio" aria-label="Grupo Forno, início">
-          <Image src="/brand/grupo-forno-logo.svg" alt="Grupo Forno" width={955} height={162} className="logo" priority />
-        </a>
-        <nav aria-label="Principal">
-          <a href="#origem">Origem</a>
-          <a href="#marcas">Marcas</a>
-          <a href="#gestao">Gestão</a>
-        </nav>
-      </header>
+      <Navbar />
+      <MarcasReveal />
 
       <main id="conteudo">
         {/* 1. Abertura */}
@@ -47,27 +43,22 @@ export default function Home() {
         </section>
 
         {/* 2. Nossa origem */}
-        <section id="origem" className="origem">
-          <div className="origem-grid">
-            <p className="eyebrow">Nossa origem</p>
-            <h2>
-              Tudo começou em <span className="nowrap">um forno.</span>
-            </h2>
-            <div className="origem-text">
-              <p>
-                O Grupo Forno nasceu da Forno Paulista Pizzaria. A experiência de operar e expandir a pizzaria mostrou o valor de uma gestão estruturada.
-              </p>
-              <p>
-                Hoje, essa estrutura se tornou uma holding que apoia o crescimento de todas as marcas do grupo.
-              </p>
-            </div>
-            <div className="origem-graphic" aria-hidden="true">
-              <span className="stripes" />
-              <span className="from">Forno Paulista</span>
-              <span className="arrow" />
-              <span className="to">Grupo Forno</span>
-            </div>
+        <section id="origem" className="origem" aria-labelledby="origem-titulo">
+          <div className="origem-inner">
+            <p className="origem-year">2017</p>
+            <h2 id="origem-titulo">Foi na Forno Paulista que tudo começou.</h2>
+            <p className="origem-text">
+              A Forno Paulista Pizzaria abriu em 2017 e hoje conta com quatro unidades. Da experiência de expandir a pizzaria nasceu o Grupo Forno, a holding piauiense que hoje reúne a Forno Paulista e a Forno Trattoria.
+            </p>
+            <p className="origem-link">
+              <span className="ol-name">Forno Paulista Pizzaria</span>
+              <span className="ol-dash" aria-hidden="true" />
+              <span className="ol-mid">deu origem ao</span>
+              <span className="ol-dash" aria-hidden="true" />
+              <span className="ol-name ol-strong">Grupo Forno</span>
+            </p>
           </div>
+          <OrigemRays />
         </section>
 
         {/* 3. Nossas marcas */}
@@ -118,7 +109,7 @@ export default function Home() {
               ))}
             </ul>
           </div>
-          <img className="pilares-mark" src="/brand/grupo-forno-simbolo.svg" alt="" aria-hidden="true" />
+          <FadingRays className="pilares-mark" />
         </section>
       </main>
 
