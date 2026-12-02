@@ -12,11 +12,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={outfit.variable} suppressHydrationWarning>
-      <head>
-        {/* habilita estados iniciais de animação só quando há JS */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-      </head>
+    <html lang="pt-BR" className={outfit.variable}>
       <body>{children}</body>
     </html>
   );
