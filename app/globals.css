@@ -438,6 +438,8 @@ h1 em { font-style: normal; color: var(--orange); }
 .fp-card-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: auto; padding-top: 18px; }
 .fp-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; font-size: var(--fs-small); border-bottom: 1.5px solid var(--fp-red-strong); }
 .fp-link:hover { color: var(--fp-red-strong); }
+.fp-link { gap: 8px; }
+.fp-link .fp-out { opacity: .7; margin-left: -2px; }
 
 /* CTA final */
 .fp-menu { background: var(--fp-red); color: var(--fp-wine); padding: 28px var(--container-pad); }

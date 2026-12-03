@@ -4,7 +4,7 @@ import { Bebas_Neue, Lexend, Libre_Caslon_Condensed } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { Year } from "../footer";
-import { Cart, MobileMenu, OrderBar } from "./mobile-ui";
+import { Cart, MobileMenu, Out, OrderBar, WhatsApp } from "./mobile-ui";
 
 // Identidade própria da Forno Paulista (manual de identidade visual, set/2026):
 // vinho #541213 · vermelho vivo · off-white #F5F1E9. Fontes oficiais: Spalla (títulos) e Actay (apoio).
@@ -31,10 +31,10 @@ export const metadata: Metadata = {
 // TODO(config): horario, whatsapp/telefone e servicos ficam vazios até haver os dados oficiais.
 // Campos vazios não aparecem no card. whatsapp: só dígitos com DDI (ex.: 5586...). servicos: ex. "Salão · Delivery · Retirada".
 const unidades = [
-  { slug: "fornopaulistaleste", nome: "Hugo Napoleão", endereco: "Rua Hugo Napoleão, 1778, Fátima", mapa: "https://maps.app.goo.gl/ULCJ1BwbcY5JpVh86", horario: "", whatsapp: "", telefone: "", servicos: "" },
-  { slug: "fornopaulistadomseverino", nome: "Dom Severino", endereco: "Av. Dom Severino, 2710", mapa: "https://maps.app.goo.gl/3Uw6vJfbenHqwrxB7", horario: "", whatsapp: "", telefone: "", servicos: "" },
-  { slug: "fornopaulistasul", nome: "Sul", endereco: "Av. Prof. Valter Alencar, 1068", mapa: "https://maps.app.goo.gl/aeuYFQM3SX1TRvdV7", horario: "", whatsapp: "", telefone: "", servicos: "" },
-  { slug: "fornopaulistadirceu", nome: "Dirceu", endereco: "Av. Joaquim Nelson, 1971", mapa: "https://maps.app.goo.gl/GcuenyDuRwcSFLRQ6", horario: "", whatsapp: "", telefone: "", servicos: "" },
+  { slug: "fornopaulistaleste", nome: "Hugo Napoleão", endereco: "Rua Hugo Napoleão, 1778, Fátima", mapa: "https://maps.app.goo.gl/ULCJ1BwbcY5JpVh86", horario: "", whatsapp: "5586995709028", telefone: "", servicos: "" },
+  { slug: "fornopaulistadomseverino", nome: "Dom Severino", endereco: "Av. Dom Severino, 2710", mapa: "https://maps.app.goo.gl/3Uw6vJfbenHqwrxB7", horario: "", whatsapp: "558688652928", telefone: "", servicos: "" },
+  { slug: "fornopaulistasul", nome: "Sul", endereco: "Av. Prof. Valter Alencar, 1068", mapa: "https://maps.app.goo.gl/aeuYFQM3SX1TRvdV7", horario: "", whatsapp: "558695428466", telefone: "", servicos: "" },
+  { slug: "fornopaulistadirceu", nome: "Dirceu", endereco: "Av. Joaquim Nelson, 1971", mapa: "https://maps.app.goo.gl/GcuenyDuRwcSFLRQ6", horario: "", whatsapp: "558681853000", telefone: "", servicos: "" },
 ];
 // TODO(config): URL do Instagram da Forno Paulista (vazio = link oculto no rodapé).
 const INSTAGRAM = "";
@@ -204,9 +204,9 @@ const NAV = [
 
 const contatoLink = (u: (typeof unidades)[number]) => {
   const wa = u.whatsapp.replace(/\D/g, "");
-  if (wa) return { href: `https://wa.me/${wa}`, label: "WhatsApp" };
+  if (wa) return { href: `https://wa.me/${wa}`, label: "WhatsApp", wa: true };
   const tel = u.telefone.replace(/[^\d+]/g, "");
-  if (tel) return { href: `tel:${tel}`, label: u.telefone };
+  if (tel) return { href: `tel:${tel}`, label: u.telefone, wa: false };
   return null;
 };
 
@@ -405,10 +405,10 @@ export default function FornoPaulista() {
                     <p className="fp-addr">{u.endereco}</p>
                     {u.horario && <p className="fp-meta">Horário: {u.horario}</p>}
                     {u.servicos && <p className="fp-meta">{u.servicos}</p>}
-                    {contato && <a className="fp-meta fp-meta-link" href={contato.href} target="_blank" rel="noopener noreferrer">{contato.label}</a>}
                     <div className="fp-card-links">
                       <a className="fp-btn fp-btn--md fp-btn-red" href={pedido(u.slug)} target="_blank" rel="noopener noreferrer" aria-label={`Fazer pedido na unidade ${u.nome}`}><Cart />Fazer pedido</a>
-                      <a className="fp-link" href={u.mapa} target="_blank" rel="noopener noreferrer" aria-label={`Ver a unidade ${u.nome} no mapa`}>Ver no mapa</a>
+                      <a className="fp-link" href={u.mapa} target="_blank" rel="noopener noreferrer" aria-label={`Ver a unidade ${u.nome} no mapa`}>Ver no mapa<Out /></a>
+                      {contato && <a className="fp-link" href={contato.href} target="_blank" rel="noopener noreferrer" aria-label={`${contato.label} da unidade ${u.nome}`}>{contato.wa && <WhatsApp />}{contato.label}<Out /></a>}
                     </div>
                   </li>
                 );
