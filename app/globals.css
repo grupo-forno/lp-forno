@@ -48,7 +48,7 @@ h3 { font-size: 1.3rem; font-weight: 500; line-height: 1.3; }
 .glassbar-row { height: 62px; padding-inline: 22px; display: flex; justify-content: space-between; align-items: center; }
 .logo { height: 28px; width: auto; }
 .glassbar nav, .foot nav { display: flex; gap: 28px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; }
-.glassbar nav a { position: relative; padding: 8px 0; color: rgba(255,255,255,.82); transition: color .25s ease; }
+.glassbar nav a { position: relative; padding: 8px 0; color: rgba(255,255,255,.88); transition: color .25s ease; }
 .glassbar nav a:hover { color: #fff; }
 .glassbar nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; border-radius: 2px; background: var(--orange); transform: scaleX(0); transition: transform .3s ease; }
 .glassbar nav a[aria-current] { color: #fff; }
@@ -65,7 +65,7 @@ h3 { font-size: 1.3rem; font-weight: 500; line-height: 1.3; }
 .foot nav a:hover { border-color: var(--orange); }
 
 /* 1. Abertura */
-.hero { min-height: 100svh; display: flex; align-items: center; padding: 120px var(--pad) 72px; position: relative; isolation: isolate; }
+.hero { min-height: 100svh; display: flex; align-items: center; padding: 104px var(--pad) 56px; position: relative; isolation: isolate; }
 /* Foto da equipe em P&B com esmaecimento escuro. Basta salvar o arquivo em public/fotos/abertura.jpg */
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: -2;
@@ -79,16 +79,18 @@ h3 { font-size: 1.3rem; font-weight: 500; line-height: 1.3; }
 }
 .hero-grid {
   width: 100%; max-width: var(--max); margin-inline: auto;
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: clamp(24px, 4vw, 64px);
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: center; gap: clamp(24px, 4vw, 64px);
 }
-h1 { font-size: clamp(2.8rem, 6.6vw, 6.4rem); line-height: .98; font-weight: 600; letter-spacing: -.035em; }
+.hero-kicker { color: var(--orange); font-size: 13px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; margin-bottom: 18px; }
+h1 { max-width: 13ch; text-wrap: balance; font-size: clamp(2.5rem, 5.6vw, 5.6rem); line-height: .98; font-weight: 600; letter-spacing: -.035em; }
 h1 em { font-style: normal; color: var(--orange); }
-.lead { color: var(--muted); font-size: clamp(1.05rem, 1.4vw, 1.25rem); max-width: 30em; margin-top: 28px; }
+.lead { color: var(--muted); font-size: clamp(1.05rem, 1.4vw, 1.25rem); max-width: 30em; margin-top: 22px; }
 .btn {
-  display: inline-block; margin-top: 36px; padding: 16px 30px; background: var(--orange); color: #000;
+  display: inline-block; margin-top: 28px; padding: 16px 30px; background: var(--orange); color: #000;
   font-weight: 600; letter-spacing: .03em; transition: background .2s, color .2s;
 }
 .btn:hover { background: #fff; }
+.hero-mark { width: min(100%, 460px); justify-self: end; }
 .hero-mark img { width: 100%; height: auto; }
 .hero-mark {
   /* revelação radial do símbolo oficial, uma vez */
@@ -99,7 +101,7 @@ h1 em { font-style: normal; color: var(--orange); }
 @property --sweep { syntax: "<angle>"; inherits: false; initial-value: 400deg; }
 
 /* 2. Origem — uma coluna de leitura, raios do símbolo integrados ao fundo */
-.origem { position: relative; overflow: hidden; background: var(--paper); color: var(--ink); padding: clamp(88px, 10vw, 136px) var(--pad) clamp(72px, 8vw, 112px); }
+.origem { position: relative; overflow: hidden; background: var(--paper); color: var(--ink); padding: clamp(88px, 10vw, 136px) var(--pad) clamp(40px, 5vw, 72px); }
 .origem-inner { position: relative; z-index: 1; max-width: var(--max); margin-inline: auto; }
 .origem-year { color: #a84d16; font-size: 15px; letter-spacing: .18em; font-weight: 600; margin-bottom: 14px; }
 .origem h2 { max-width: 22ch; text-wrap: balance; }
@@ -123,7 +125,7 @@ h1 em { font-style: normal; color: var(--orange); }
 
 /* 3. Marcas */
 .marcas {
-  background: var(--paper); color: #000; padding: clamp(120px, 14vw, 200px) var(--pad) clamp(88px, 12vw, 160px);
+  background: var(--paper); color: #000; padding: clamp(104px, 11vw, 160px) var(--pad) clamp(72px, 9vw, 120px);
   position: relative; isolation: isolate; overflow: clip; --rise: 180px;
 }
 /* fundo laranja com recorte em linhas que remete aos raios do símbolo */
@@ -134,25 +136,27 @@ h1 em { font-style: normal; color: var(--orange); }
 .marcas-inner { max-width: var(--max); margin-inline: auto; }
 .marcas .eyebrow { color: #000; }
 .marcas h2 { max-width: 18ch; }
-.brands { display: grid; grid-template-columns: 1.6fr 1fr; gap: 0; margin-top: clamp(48px, 7vw, 96px); border-top: 1px solid rgba(0,0,0,.35); }
-.brand { padding: clamp(32px, 5vw, 64px) 0; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+.brands { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: clamp(48px, 7vw, 96px); border-top: 1px solid rgba(0,0,0,.35); }
+.brand { padding: clamp(28px, 4vw, 48px) 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; }
+.brand-logo { height: 120px; display: flex; align-items: center; justify-content: center; }
 .brand-fp { padding-right: clamp(24px, 5vw, 72px); border-right: 1px solid rgba(0,0,0,.35); }
-.brand-fp img { width: min(100%, 620px); height: auto; }
+.brand-fp img { width: min(100%, 320px); height: auto; }
 .brand-ft { padding-left: clamp(24px, 5vw, 72px); }
-.brand-ft img { width: min(70%, 240px); height: auto; }
-.meta { font-size: 1.15rem; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-weight: 400; }
+.brand-ft img { width: 165px; height: auto; }
+.meta { font-size: 1.15rem; display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; font-weight: 400; }
 .meta strong { font-size: 3rem; line-height: 1; font-weight: 600; letter-spacing: -.03em; }
 .soon { color: var(--orange); background: #000; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; padding: 5px 10px; }
 
 /* 4. Gestão */
-.gestao { background: var(--paper); color: var(--ink); padding: clamp(88px, 12vw, 160px) var(--pad); }
-.gestao-inner { max-width: 1080px; margin-inline: auto; }
+.gestao { background: var(--paper); color: var(--ink); padding: clamp(72px, 9vw, 120px) var(--pad); }
+.gestao-inner { max-width: var(--max); margin-inline: auto; }
 .gestao .eyebrow { color: #a84d16; }
 .gestao-list { list-style: none; padding: 0; margin-top: clamp(40px, 6vw, 72px); display: grid; grid-template-columns: repeat(3, 1fr); }
 .gestao-list li { padding: 28px clamp(16px, 3vw, 40px) 0 0; position: relative; }
 .gestao-list li + li { padding-left: clamp(16px, 3vw, 40px); }
 .gestao-list li::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: var(--line-light); transform-origin: left; }
 .gestao-list li + li::after { content: ""; position: absolute; left: 0; top: 28px; bottom: 0; width: 1px; background: var(--line-light); }
+.gestao-cd { margin-top: clamp(40px, 5vw, 64px); padding-top: 20px; border-top: 1px solid var(--line-light); color: var(--muted-ink); font-size: .98rem; max-width: 46em; }
 .num { display: block; color: #a84d16; font-size: 13px; letter-spacing: .12em; font-weight: 600; margin-bottom: 12px; }
 .gestao-list p { color: var(--muted-ink); margin-top: 10px; }
 
@@ -169,20 +173,20 @@ h1 em { font-style: normal; color: var(--orange); }
 /* Rodapé */
 .foot { background: var(--black); border-top: 1px solid var(--line); padding: 48px var(--pad) 32px; }
 .foot-grid { max-width: var(--max); margin-inline: auto; display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
-.copy { max-width: var(--max); margin: 40px auto 0; color: var(--muted); font-size: 14px; }
+.copy { max-width: var(--max); margin: 40px auto 0; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 24px; }
 
 /* ===== Movimento ===== */
 @media (prefers-reduced-motion: no-preference) {
   /* Nossas marcas: a camada laranja com a borda recortada sobe ao entrar na tela (gatilho em marcas-reveal.tsx) */
   .marcas.is-pending::before { transform: translateY(var(--rise)); }
-  .marcas.is-rising::before { animation: marcas-rise .9s cubic-bezier(.22,1,.36,1) both; }
+  .marcas.is-rising::before { animation: marcas-rise .7s cubic-bezier(.22,1,.36,1) both; }
   @keyframes marcas-rise { from { transform: translateY(var(--rise)); } }
   /* raios da origem: surgem uma vez ao entrar na tela */
-  .origem.is-in .ol-dash { animation: dash 1s cubic-bezier(.22,1,.36,1) both; }
+  .origem.is-in .ol-dash { animation: dash .6s cubic-bezier(.22,1,.36,1) both; }
   .origem.is-in .ol-dash + .ol-mid + .ol-dash { animation-delay: .25s; }
   @keyframes dash { from { scale: 0; } }
-  .origem-rays.is-in { animation: rays-in 1s cubic-bezier(.22,1,.36,1) both; }
-  @keyframes rays-in { from { opacity: 0; transform: translate(24px, 24px); } }
+  .origem-rays.is-in { animation: rays-in .6s cubic-bezier(.22,1,.36,1) both; }
+  @keyframes rays-in { from { opacity: 0; transform: translate(10px, 10px); } }
   /* leque do rodapé: cada raio cresce a partir do mesmo arco, em sequência angular (gatilho em fading-rays.tsx) */
   .pilares-mark line { stroke-dasharray: 1 1; }
   .pilares-mark.is-pending line { stroke-dashoffset: 1; }
@@ -193,10 +197,11 @@ h1 em { font-style: normal; color: var(--orange); }
   @keyframes sweep { from { --sweep: 0deg; } to { --sweep: 400deg; } }
   @keyframes glow { from { opacity: .2; transform: translateY(12px) scale(.97); } }
   /* conteúdo legível de imediato: só um deslocamento curto, sem esconder */
-  .rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
-  .lead.rise { animation-delay: .08s; }
-  .btn.rise { animation-delay: .16s; }
-  @keyframes rise { from { transform: translateY(14px); } }
+  .rise { animation: rise .35s cubic-bezier(.2,.7,.2,1) both; }
+  h1.rise { animation-delay: .05s; }
+  .lead.rise { animation-delay: .1s; }
+  .btn.rise { animation-delay: .15s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 
   @supports (animation-timeline: view()) {
     @keyframes reveal { from { opacity: .15; transform: translateY(18px); } }
@@ -224,15 +229,22 @@ h1 em { font-style: normal; color: var(--orange); }
   .logo { height: 24px; }
   .hero { padding-top: 104px; padding-bottom: 48px; align-items: flex-start; }
   .hero-grid { grid-template-columns: 1fr; gap: 8px; }
-  .hero-mark { order: -1; width: 68%; margin-left: -4px; }
+  .hero-mark { order: -1; width: min(56%, 260px); justify-self: start; margin-left: -4px; }
+  h1 { max-width: none; }
   .btn { display: block; text-align: center; }
   .origem-rays { width: 92vw; right: -24%; bottom: -8%; opacity: .16; }
   .brands { grid-template-columns: 1fr; }
   .brand-fp { padding-right: 0; border-right: 0; border-bottom: 1px solid rgba(0,0,0,.35); }
   .brand-ft { padding-left: 0; }
+  .brand-logo { height: 96px; }
+  .brand-fp img { width: min(100%, 236px); }
+  .brand-ft img { width: 132px; }
   .gestao-list { grid-template-columns: 1fr; }
-  .gestao-list li, .gestao-list li + li { padding: 24px 0; }
+  .gestao-list li, .gestao-list li + li { padding: 24px 0 28px; }
+  .gestao-cd { margin-top: 8px; }
   .gestao-list li + li::after { display: none; }
   .pilares-inner, .pilares ul { grid-template-columns: 1fr; }
+  .pilares ul { gap: 32px; }
+  .copy { flex-direction: column; }
   .foot-grid { flex-direction: column; align-items: flex-start; }
 }

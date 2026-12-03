@@ -4,6 +4,21 @@ import { FadingRays } from "./fading-rays";
 import { Navbar } from "./navbar";
 import { OrigemRays } from "./origem-rays";
 
+const SITE = "https://www.grupofornopaulista.com";
+const orgLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Grupo Forno",
+  url: `${SITE}/`,
+  logo: `${SITE}/brand/grupo-forno-logo.svg`,
+};
+
+// Ano corrente, guardado em cache (compatível com cacheComponents).
+async function Year() {
+  "use cache";
+  return new Date().getFullYear();
+}
+
 const gestao = [
   { t: "Equipes", d: "Pessoas treinadas no mesmo padrão sustentam a qualidade em cada unidade, da cozinha ao atendimento." },
   { t: "Áreas de gestão", d: "Áreas compartilhadas cuidam da administração do grupo para que cada operação concentre sua energia no cliente." },
@@ -19,6 +34,7 @@ const pilares = [
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
       <a className="skip" href="#conteudo">Ir para o conteúdo</a>
       <Navbar />
       <MarcasReveal />
@@ -28,6 +44,7 @@ export default function Home() {
         <section id="inicio" className="hero">
           <div className="hero-grid">
             <div className="hero-copy">
+              <p className="hero-kicker rise">Holding de origem piauiense</p>
               <h1 className="rise">
                 Construímos hoje o mercado do <em>amanhã</em>
               </h1>
@@ -37,7 +54,7 @@ export default function Home() {
               <a className="btn rise" href="#marcas">Conheça nossas marcas</a>
             </div>
             <div className="hero-mark" aria-hidden="true">
-              <img src="/brand/grupo-forno-simbolo.svg" alt="" />
+              <img src="/brand/grupo-forno-simbolo.svg" alt="" width={273} height={160} />
             </div>
           </div>
         </section>
@@ -48,7 +65,7 @@ export default function Home() {
             <p className="origem-year">2017</p>
             <h2 id="origem-titulo">Foi na Forno Paulista que tudo começou.</h2>
             <p className="origem-text">
-              A Forno Paulista Pizzaria abriu em 2017 e hoje conta com quatro unidades. Da experiência de expandir a pizzaria nasceu o Grupo Forno, a holding piauiense que hoje reúne a Forno Paulista e a Forno Trattoria.
+              A Forno Paulista Pizzaria abriu em 2017 e hoje conta com três unidades em operação. Da experiência de expandir a pizzaria nasceu o Grupo Forno, a holding piauiense que hoje reúne a Forno Paulista e a Forno Trattoria.
             </p>
             <p className="origem-link">
               <span className="ol-name">Forno Paulista Pizzaria</span>
@@ -68,11 +85,11 @@ export default function Home() {
             <h2 id="marcas-titulo">Cada marca com sua identidade. Todas com o mesmo padrão.</h2>
             <div className="brands">
               <article className="brand brand-fp">
-                <Image src="/brand/forno-paulista-logo-preto.svg" alt="Forno Paulista Pizzaria" width={753} height={176} />
-                <p className="meta"><strong>4</strong> unidades em operação</p>
+                <div className="brand-logo"><Image src="/brand/forno-paulista-logo-preto.svg" alt="Forno Paulista Pizzaria" width={753} height={176} /></div>
+                <p className="meta"><strong>3</strong> unidades em operação</p>
               </article>
               <article className="brand brand-ft">
-                <Image src="/brand/forno-trattoria-logo-preto.png" alt="Forno Trattoria" width={387} height={237} />
+                <div className="brand-logo"><Image src="/brand/forno-trattoria-logo-preto-recorte.png" alt="Forno Trattoria" width={363} height={214} /></div>
                 <p className="meta"><span className="soon">Em breve</span> A próxima abertura do grupo</p>
               </article>
             </div>
@@ -93,6 +110,7 @@ export default function Home() {
                 </li>
               ))}
             </ol>
+            <p className="gestao-cd">No Piauí, o Grupo Forno conta com um centro de distribuição que dá suporte às suas operações.</p>
           </div>
         </section>
 
@@ -123,7 +141,10 @@ export default function Home() {
             <a href="#gestao">Gestão</a>
           </nav>
         </div>
-        <p className="copy">© 2026 Grupo Forno</p>
+        <div className="copy">
+          <p>Grupo Forno · Piauí, Brasil</p>
+          <p>© <Year /> Grupo Forno. Todos os direitos reservados.</p>
+        </div>
       </footer>
     </>
   );

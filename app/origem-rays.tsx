@@ -13,5 +13,5 @@ export function OrigemRays() {
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  return <img ref={ref} className="origem-rays" src="/brand/grupo-forno-simbolo.svg" alt="" aria-hidden="true" />;
+  return <img ref={ref} className="origem-rays" src="/brand/grupo-forno-simbolo.svg" alt="" aria-hidden="true" width={273} height={160} loading="lazy" decoding="async" />;
 }
