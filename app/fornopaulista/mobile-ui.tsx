@@ -268,3 +268,48 @@ Podem confirmar?`;
     </form>
   );
 }
+
+// Animações de scroll do site inteiro: marca os elementos com data-rv (tipo) e --rv-i (atraso em cascata) e revela quando entram na tela.
+// Sem JS ou com "reduzir movimento", nada é escondido. A seção de avaliações tem animação própria (RevFx) e fica de fora.
+const RV: [string, string][] = [
+  ["title", ".fp h1, .fp h2"],
+  ["up", ".fp-eyebrow, .fp-sub, .fp-cta, .fp-date, .fp-hist-text, .fp-facts li, .fp-grid > li, .fp-res-copy > p, .fp-res-form, .fp-menu-copy > p, .fp-menu-copy > .fp-btn, .fp-foot-units > *, .fp-marca li, .fp-more li, .fp-award li"],
+  ["img", ".fp-hist-photo, .fp-hist-photo2, .fp-motion video"],
+  ["pop", ".fp-hist-seal, .fp-menu-phone, .fp-menu-disc, .fp-kids, .fp-selo"],
+];
+
+export function ScrollFx() {
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const root = document.querySelector<HTMLElement>(".fp");
+    if (!root) return;
+    const els: HTMLElement[] = [];
+    for (const [kind, sel] of RV) {
+      document.querySelectorAll<HTMLElement>(sel).forEach((el) => {
+        if (el.closest("#avaliacoes") || els.includes(el)) return;
+        el.dataset.rv = kind;
+        els.push(el);
+      });
+    }
+    // cascata: posição entre os irmãos animados do mesmo pai
+    for (const el of els) {
+      const sibs = [...(el.parentElement?.children ?? [])].filter((c) => (c as HTMLElement).dataset.rv);
+      el.style.setProperty("--rv-i", String(Math.min(sibs.indexOf(el), 8)));
+    }
+    root.classList.add("rv-on");
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-in");
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0 },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  return null;
+}

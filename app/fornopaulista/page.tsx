@@ -5,7 +5,7 @@ import Image from "next/image";
 import type React from "react";
 import Link from "next/link";
 import { Year } from "../footer";
-import { Cart, MobileMenu, CountUp, GoogleG, Kids, Out, OrderBar, Reserva, RevFx, WhatsApp } from "./mobile-ui";
+import { Cart, MobileMenu, CountUp, GoogleG, Kids, Out, OrderBar, Reserva, RevFx, ScrollFx, WhatsApp } from "./mobile-ui";
 
 // Identidade própria da Forno Paulista (manual de identidade visual, set/2026):
 // vinho #541213 · vermelho vivo · off-white #F5F1E9. Fontes oficiais: Spalla (títulos) e Actay (apoio).
@@ -40,13 +40,13 @@ const unidades = [
 const INSTAGRAM = "https://www.instagram.com/fornopaulista";
 // Avaliações reais do Google Maps (texto original, sem edição). Notas/totais lidos nas páginas das unidades.
 const avaliacoes = [
-  { nome: "Vilmara Sales", unidade: "Dirceu", texto: "Contratamos a Forno Paulista para fornecer as pizzas do nosso evento corporativo e ficamos muito satisfeitos com a experiência! Mesmo diante de um imprevisto da nossa parte, eles nos atenderam prontamente, sem colocar qualquer dificuldade, e entregaram tudo conforme o combinado. As pizzas estavam deliciosas e todos amaram! Com certeza, contaremos com a Forno Paulista novamente em nossos próximos eventos." },
-  { nome: "Riyadh Levi", unidade: "Hugo Napoleão", texto: "Pizza excelente, massa fina, bem recheada e bastante suculenta. Degustei as pizzas acompanhado de uma cajuina espetacular de tão gelada, tive que pedir outra. Contudo, para mim estava tudo caprichado e saboroso, sem falar do atendimento atencioso que tive. No geral, recomendo." },
-  { nome: "Airton Costa", unidade: "Dirceu", texto: "Gostei muito do ambiente. A moça que me atendeu foi muito simpática e além disso a pizza estava bem recheada e uma delícia. Voltarei mais vezes." },
-  { nome: "Lud", unidade: "Dom Severino", texto: "Encontrei essa pizzaria por acaso e aproveitei para conhecer. Pedi uma pizza nordestina com mussarela para viagem. Fui bem atendida e meu pedido ficou pronto entre 20 a 25 min. Gostei da pizza." },
-  { nome: "Victor Geovane", unidade: "Dirceu", texto: "Pizza estava simplimente fantástica Maria bonita delícia N poderia de fala atendente Glicia ela eh profissional Nota 10 seu atendimento voltarei mas vezes 🥇👍🏼" },
-  { nome: "Rafael Lacerda", unidade: "Sul", texto: "Foi uma boa experiência! Vânia Cristina, muito bom o atendimento." },
-  { nome: "Antonio Carlos da Silva", unidade: "Sul", texto: "Atendente Lorena, muito prestativo e uma excelente audição. Parabéns a Pizzaria Forno Paulista." },
+  { nome: "Vilmara Sales", link: "https://share.google/mv9KL3RpClcpfR6ir", unidade: "Dirceu", texto: "Contratamos a Forno Paulista para fornecer as pizzas do nosso evento corporativo e ficamos muito satisfeitos com a experiência! Mesmo diante de um imprevisto da nossa parte, eles nos atenderam prontamente, sem colocar qualquer dificuldade, e entregaram tudo conforme o combinado. As pizzas estavam deliciosas e todos amaram! Com certeza, contaremos com a Forno Paulista novamente em nossos próximos eventos." },
+  { nome: "Riyadh Levi", link: "https://share.google/yHqVNUYl43MDKhZA3", unidade: "Hugo Napoleão", texto: "Pizza excelente, massa fina, bem recheada e bastante suculenta. Degustei as pizzas acompanhado de uma cajuina espetacular de tão gelada, tive que pedir outra. Contudo, para mim estava tudo caprichado e saboroso, sem falar do atendimento atencioso que tive. No geral, recomendo." },
+  { nome: "Airton Costa", link: "https://share.google/pMOGQOL8OutF7SOuA", unidade: "Dirceu", texto: "Gostei muito do ambiente. A moça que me atendeu foi muito simpática e além disso a pizza estava bem recheada e uma delícia. Voltarei mais vezes." },
+  { nome: "Lud", link: "https://share.google/hjAWXYIKWXRF4nYXL", unidade: "Dom Severino", texto: "Encontrei essa pizzaria por acaso e aproveitei para conhecer. Pedi uma pizza nordestina com mussarela para viagem. Fui bem atendida e meu pedido ficou pronto entre 20 a 25 min. Gostei da pizza." },
+  { nome: "Victor Geovane", link: "https://share.google/gunEaRY9LotwMSqL2", unidade: "Dirceu", texto: "Pizza estava simplimente fantástica Maria bonita delícia N poderia de fala atendente Glicia ela eh profissional Nota 10 seu atendimento voltarei mas vezes 🥇👍🏼" },
+  { nome: "Rafael Lacerda", link: "https://share.google/7yY5MSouPrwG6Qwys", unidade: "Sul", texto: "Foi uma boa experiência! Vânia Cristina, muito bom o atendimento." },
+  { nome: "Antonio Carlos da Silva", link: "https://share.google/iisJNtHXkVhm8qPKG", unidade: "Sul", texto: "Atendente Lorena, muito prestativo e uma excelente audição. Parabéns a Pizzaria Forno Paulista." },
 ];
 const totalAvals = unidades.reduce((t, u) => t + u.avals, 0);
 const fmt = (n: number) => n.toLocaleString("pt-BR");
@@ -253,27 +253,24 @@ export default function FornoPaulista() {
         <section id="inicio" className="fp-hero">
           <Mandala className="fp-mandala" />
           <div className="fp-hero-inner">
-            <p className="fp-eyebrow">Pizzaria · desde 2017</p>
-            <h1>Convivência em volta da pizza.</h1>
+            <p className="fp-eyebrow">Pizzaria em Teresina · desde 2017</p>
+            <h1>Convivência em<br />volta da pizza.</h1>
             <p className="fp-sub">
-              Qualidade de ingrediente, precisão nos processos e atendimento próximo, em quatro unidades e no delivery.
+              Pizzas artesanais para dividir em uma das nossas quatro unidades em Teresina ou pedir por delivery.
             </p>
             <div className="fp-cta">
-              <a className="fp-btn fp-btn-cream" href="#unidades">Escolher unidade</a>
-              <a className="fp-btn fp-btn-ghost" href={CARDAPIO} target="_blank" rel="noopener noreferrer">Ver cardápio</a>
+              <a className="fp-btn fp-btn-cream" href={CARDAPIO} target="_blank" rel="noopener noreferrer">Ver cardápio<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+              <a className="fp-btn fp-btn-ghost" href="#unidades">Escolher unidade</a>
             </div>
           </div>
-          <div className="fp-hero-pizzas" aria-hidden="true">
-            <Image className="fp-pz fp-pz-1" src="/fp/hero-pizza-1.webp" alt="" width={1014} height={1013} preload unoptimized />
-            <Image className="fp-pz fp-pz-2" src="/fp/hero-pizza-2.webp" alt="" width={1039} height={1018} preload unoptimized />
-          </div>
+          <Image className="fp-hero-photo" src="/fp/hero-pizza-foto.webp" alt="" width={1122} height={1402} preload unoptimized />
         </section>
 
         <div className="fp-band" aria-hidden="true">
           <div className="fp-band-track">
             {Array.from({ length: 2 }, (_, k) => (
               <span key={k}>
-                Forno Paulista <i /> Pizzaria <i /> Desde 2017 <i /> Forno Paulista <i /> Pizzaria <i /> Desde 2017 <i />
+                Tradição, qualidade e pizza de verdade <i /> Forno Paulista <i /> Tradição, qualidade e pizza de verdade <i /> Forno Paulista <i />
               </span>
             ))}
           </div>
@@ -315,10 +312,13 @@ export default function FornoPaulista() {
               <Image className="fp-hist-photo" src="/fp/foto-fumaca.jpg" alt="Pizza artesanal fumegante, com uma fatia sendo levantada por mãos de luvas pretas" width={1331} height={2000} loading="lazy" unoptimized />
               <Image className="fp-hist-photo2" src="/fp/foto-queijo.jpg" alt="Pizza artesanal com queijo derretido sendo servida" width={1331} height={2000} loading="lazy" unoptimized />
               <svg className="fp-hist-seal" viewBox="0 0 120 120" aria-hidden="true">
-                <defs><path id="hs" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" /></defs>
+                <defs>
+                  <path id="hs" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" />
+                  <mask id="hs-sym" style={{ maskType: "alpha" }}><image href="/fp/simbolo.png" x="36" y="34" width="48" height="52" preserveAspectRatio="xMidYMid meet" /></mask>
+                </defs>
                 <circle cx="60" cy="60" r="58" fill="#ef2c2e" />
-                <text fontSize="11" fontWeight="700" letterSpacing="3.2" fill="#f5f1e9" fontFamily="var(--fp-sans)"><textPath href="#hs">FORNO PAULISTA · DESDE 2017 · PIZZARIA ·</textPath></text>
-                <path d="M60 38 80 78H40Z" fill="#f5f1e9" />
+                <text fontSize="11" fontWeight="700" letterSpacing="3.2" fill="#f5f1e9" fontFamily="var(--fp-sans)">{/* textLength = circunferência (2π·44): o texto fecha o círculo e os pontos ficam com o mesmo espaçamento */}<textPath href="#hs" textLength="276" lengthAdjust="spacing">FORNO PAULISTA · DESDE 2017 · PIZZARIA · </textPath></text>
+                <rect x="36" y="34" width="48" height="52" fill="#f5f1e9" mask="url(#hs-sym)" />
               </svg>
             </div>
             <div className="fp-hist-body">
@@ -440,6 +440,7 @@ export default function FornoPaulista() {
                 <ul key={k} className="fp-rev-track" {...(k ? { "aria-hidden": true } : { "aria-label": "Avaliações de clientes no Google" })}>
                   {avaliacoes.map((r) => (
                     <li key={r.nome} className="fp-rev-card">
+                      <a className="fp-rev-link" href={r.link} target="_blank" rel="noopener noreferrer" aria-label={`Ver a avaliação de ${r.nome} no Google`} {...(k ? { tabIndex: -1 } : {})} />
                       <span className="fp-rev-quote" aria-hidden="true">&ldquo;</span>
                       <div className="fp-rev-top">
                         <div className="fp-rev-stars" role="img" aria-label="5 estrelas">
@@ -550,6 +551,7 @@ export default function FornoPaulista() {
         </p>
       </footer>
 
+      <ScrollFx />
       <OrderBar orderHref="#unidades" menuHref={CARDAPIO} />
     </div>
   );
