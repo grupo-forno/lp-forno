@@ -143,19 +143,21 @@ export function OrderBar({ orderHref, menuHref }: { orderHref: string; menuHref:
 
   useEffect(() => {
     const hero = document.getElementById("inicio");
-    const units = document.getElementById("unidades");
-    if (!hero || !units) return;
+    // a barra some quando o pedido/cardápio/reserva já estão na tela, para não cobrir botões e formulário
+    const covers = ["#unidades", ".fp-menu", "#reservas", ".fp-foot"].map((s) => document.querySelector(s)).filter(Boolean) as Element[];
+    if (!hero || !covers.length) return;
     let heroOut = false;
-    let unitsIn = false;
+    const inView = new Set<Element>();
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
         if (e.target === hero) heroOut = !e.isIntersecting;
-        else unitsIn = e.isIntersecting;
+        else if (e.isIntersecting) inView.add(e.target);
+        else inView.delete(e.target);
       }
-      setOn(heroOut && !unitsIn);
+      setOn(heroOut && inView.size === 0);
     });
     io.observe(hero);
-    io.observe(units);
+    covers.forEach((c) => io.observe(c));
     return () => io.disconnect();
   }, []);
 
