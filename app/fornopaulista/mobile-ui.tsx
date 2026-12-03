@@ -166,3 +166,105 @@ export function OrderBar({ orderHref, menuHref }: { orderHref: string; menuHref:
     </div>
   );
 }
+
+// Selo "Espaço Kids": solzinho sorridente (arco + raios arredondados) + texto, em contorno.
+export function Kids() {
+  return (
+    <span className="fp-kids">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/fp/kids.png" alt="" width={34} height={25} />
+      Temos espaço kids
+    </span>
+  );
+}
+
+// Reserva: formulário com opções fechadas; só libera o envio com tudo preenchido e abre o WhatsApp da unidade com a mensagem pronta.
+// ponytail: horários fixos 18:00–21:00 (TODO: ajustar ao horário real de cada unidade).
+const HORAS = Array.from({ length: 7 }, (_, i) => `${18 + Math.floor(i / 2)}:${i % 2 ? "30" : "00"}`);
+const MAX_PESSOAS = 50;
+const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+export function Reserva({ unidades }: { unidades: { nome: string; whatsapp: string }[] }) {
+  const [un, setUn] = useState("");
+  const [pes, setPes] = useState("");
+  const [data, setData] = useState("");
+  const [hora, setHora] = useState("");
+  // limites (hoje até +90 dias) calculados no navegador quando a pessoa mexe na data (fora do render, exigência do prerender)
+  const [lim, setLim] = useState({ min: "", max: "" });
+  const limites = () => {
+    const d = new Date();
+    const min = iso(d);
+    d.setDate(d.getDate() + 90);
+    const l = { min, max: iso(d) };
+    setLim(l);
+    return l;
+  };
+  const dataOk = !!data && !!lim.min && data >= lim.min && data <= lim.max;
+  const u = unidades.find((x) => x.nome === un);
+  const ok = !!u && Number(pes) >= 1 && Number(pes) <= MAX_PESSOAS && dataOk && !!hora;
+
+  const enviar = (e: React.FormEvent) => {
+    e.preventDefault();
+    const l = limites();
+    if (!ok || !u || data < l.min || data > l.max) return;
+    const [y, m, d] = data.split("-").map(Number);
+    const dia = new Date(y, m - 1, d).toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" });
+    // sem emojis: alguns WhatsApp (desktop/web) trocam emojis do link por "�"; o *negrito* é formatação nativa do WhatsApp
+    const msg = `Olá! Gostaria de fazer uma reserva.
+
+*Unidade:* Forno Paulista ${u.nome}
+*Pessoas:* ${pes}
+*Data:* ${dia}
+*Chegada prevista:* ${hora}
+
+Podem confirmar?`;
+    window.open(`https://wa.me/${u.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+  };
+
+  return (
+    <form className="fp-res-form" onSubmit={enviar} noValidate>
+      <div className="fp-res-top">
+        <strong>Sua reserva</strong>
+        <span>{[!!u, Number(pes) >= 1, dataOk, !!hora].filter(Boolean).length} de 4</span>
+      </div>
+      <fieldset className="fp-res-field">
+        <legend><b>1</b>Em qual Forno Paulista vamos celebrar?</legend>
+        <div className="fp-res-units">
+          {unidades.map((x) => (
+            <label key={x.nome} className="fp-res-unit">
+              <input type="radio" name="unidade" value={x.nome} checked={un === x.nome} onChange={() => setUn(x.nome)} required />
+              <span>{x.nome}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div className="fp-res-row">
+        <div className="fp-res-field">
+          <span className="fp-res-lbl" id="res-pes"><b>2</b>Quantas pessoas?</span>
+          <div className="fp-res-step" role="group" aria-labelledby="res-pes">
+            <button type="button" aria-label="Menos uma pessoa" disabled={!pes || Number(pes) <= 1} onClick={() => setPes((p) => String(Math.max(1, Number(p) - 1)))}>−</button>
+            <input type="text" inputMode="numeric" pattern="[0-9]*" maxLength={2} placeholder="0" aria-labelledby="res-pes" value={pes}
+              onChange={(e) => { const v = e.target.value.replace(/\D/g, "").replace(/^0+/, ""); setPes(v && Number(v) > MAX_PESSOAS ? String(MAX_PESSOAS) : v); }} />
+            <button type="button" aria-label="Mais uma pessoa" disabled={Number(pes) >= MAX_PESSOAS} onClick={() => setPes((p) => String(Math.min(MAX_PESSOAS, (Number(p) || 0) + 1)))}>+</button>
+          </div>
+        </div>
+        <label className="fp-res-field">
+          <span className="fp-res-lbl"><b>3</b>Data</span>
+          <input type="date" value={data} min={lim.min || undefined} max={lim.max || undefined} onFocus={limites} onPointerDown={limites} onChange={(e) => { limites(); setData(e.target.value); }} required />
+        </label>
+        <label className="fp-res-field">
+          <span className="fp-res-lbl"><b>4</b>Chegada prevista</span>
+          <select value={hora} onChange={(e) => setHora(e.target.value)} required>
+            <option value="" disabled>Selecione</option>
+            {HORAS.map((h) => <option key={h} value={h}>{h}</option>)}
+          </select>
+        </label>
+      </div>
+      {data && !dataOk && <p className="fp-res-err" role="alert">Escolha uma data entre hoje e os próximos 90 dias.</p>}
+      <button type="submit" className="fp-btn fp-btn-red fp-res-send" disabled={!ok}>
+        <WhatsApp />{ok ? "Enviar reserva pelo WhatsApp" : "Preencha os 4 campos para continuar"}
+      </button>
+      <p className="fp-res-note"><WhatsApp />Você será levado ao WhatsApp da unidade com a mensagem pronta. A reserva é confirmada pela equipe.</p>
+    </form>
+  );
+}

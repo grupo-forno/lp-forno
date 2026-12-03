@@ -5,7 +5,7 @@ import Image from "next/image";
 import type React from "react";
 import Link from "next/link";
 import { Year } from "../footer";
-import { Cart, MobileMenu, CountUp, GoogleG, Out, OrderBar, RevFx, WhatsApp } from "./mobile-ui";
+import { Cart, MobileMenu, CountUp, GoogleG, Kids, Out, OrderBar, Reserva, RevFx, WhatsApp } from "./mobile-ui";
 
 // Identidade própria da Forno Paulista (manual de identidade visual, set/2026):
 // vinho #541213 · vermelho vivo · off-white #F5F1E9. Fontes oficiais: Spalla (títulos) e Actay (apoio).
@@ -33,9 +33,9 @@ export const metadata: Metadata = {
 // Campos vazios não aparecem no card. whatsapp: só dígitos com DDI (ex.: 5586...). servicos: ex. "Salão · Delivery · Retirada".
 const unidades = [
   { slug: "fornopaulistaleste", nota: "4,4", avals: 1264, nome: "Hugo Napoleão", endereco: "Rua Hugo Napoleão, 1778, Fátima", mapa: "https://maps.app.goo.gl/ULCJ1BwbcY5JpVh86", horario: "", whatsapp: "5586995709028", telefone: "", servicos: "" },
-  { slug: "fornopaulistadomseverino", nota: "4,3", avals: 584, nome: "Dom Severino", endereco: "Av. Dom Severino, 2710", mapa: "https://maps.app.goo.gl/3Uw6vJfbenHqwrxB7", horario: "", whatsapp: "558688652928", telefone: "", servicos: "" },
+  { slug: "fornopaulistadomseverino", kids: true, nota: "4,3", avals: 584, nome: "Dom Severino", endereco: "Av. Dom Severino, 2710", mapa: "https://maps.app.goo.gl/3Uw6vJfbenHqwrxB7", horario: "", whatsapp: "558688652928", telefone: "", servicos: "" },
   { slug: "fornopaulistasul", nota: "4,6", avals: 878, nome: "Sul", endereco: "Av. Prof. Valter Alencar, 1068", mapa: "https://maps.app.goo.gl/aeuYFQM3SX1TRvdV7", horario: "", whatsapp: "558695428466", telefone: "", servicos: "" },
-  { slug: "fornopaulistadirceu", nota: "4,6", avals: 399, nome: "Dirceu", endereco: "Av. Joaquim Nelson, 1971", mapa: "https://maps.app.goo.gl/GcuenyDuRwcSFLRQ6", horario: "", whatsapp: "558681853000", telefone: "", servicos: "" },
+  { slug: "fornopaulistadirceu", kids: true, nota: "4,6", avals: 399, nome: "Dirceu", endereco: "Av. Joaquim Nelson, 1971", mapa: "https://maps.app.goo.gl/GcuenyDuRwcSFLRQ6", horario: "", whatsapp: "558681853000", telefone: "", servicos: "" },
 ];
 const INSTAGRAM = "https://www.instagram.com/fornopaulista";
 // Avaliações reais do Google Maps (texto original, sem edição). Notas/totais lidos nas páginas das unidades.
@@ -212,6 +212,7 @@ const NAV = [
   { label: "A marca", href: "#marca" },
   { label: "Avaliações", href: "#avaliacoes" },
   { label: "Unidades", href: "#unidades" },
+  { label: "Reservas", href: "#reservas" },
   { label: "Cardápio", href: CARDAPIO, external: true },
   { label: "Grupo Forno", href: "/", internal: true },
 ];
@@ -370,7 +371,7 @@ export default function FornoPaulista() {
             </div>
             {motion.length > 0 && (
               <div className="fp-motion" aria-hidden="true">
-                {motion.slice(0, 3).map((f) => (
+                {[motion[0], motion[2], motion[1]].filter(Boolean).map((f) => (
                   <video key={f} src={`/fp/motion/${f}`} autoPlay muted loop playsInline preload="metadata" />
                 ))}
               </div>
@@ -464,12 +465,11 @@ export default function FornoPaulista() {
             <p className="fp-eyebrow">Onde estamos</p>
             <h2 id="unidades-titulo">Escolha sua unidade.</h2>
             <ul className="fp-grid">
-              {unidades.map((u, i) => {
+              {unidades.map((u) => {
                 const contato = contatoLink(u);
                 return (
                   <li key={u.slug} className="fp-card">
-                    <span className="fp-card-n">{String(i + 1).padStart(2, "0")}</span>
-                    <h3>{u.nome}</h3>
+                    <div className="fp-card-head"><h3>{u.nome}</h3>{u.kids && <Kids />}</div>
                     <p className="fp-addr">{u.endereco}</p>
                     {u.horario && <p className="fp-meta">Horário: {u.horario}</p>}
                     {u.servicos && <p className="fp-meta">{u.servicos}</p>}
@@ -485,6 +485,23 @@ export default function FornoPaulista() {
           </div>
         </section>
 
+        <section className="fp-menu" aria-labelledby="menu-titulo">
+          <Mandala className="fp-mandala fp-menu-mandala" />
+          <div className="fp-menu-inner">
+            <div className="fp-menu-copy">
+              <p className="fp-eyebrow">Cardápio digital</p>
+              <h2 id="menu-titulo">Prefere escolher antes?</h2>
+              <p>No cardápio digital da Forno Paulista, você pode explorar os sabores, conferir os preços e aproveitar as promoções e os cupons disponíveis.</p>
+              <a className="fp-btn fp-btn-red" href={CARDAPIO} target="_blank" rel="noopener noreferrer">Ver cardápio online<Out /></a>
+            </div>
+            <div className="fp-menu-stage" aria-hidden="true">
+              <span className="fp-menu-disc" />
+              <Image className="fp-menu-phone fp-menu-phone-1" src="/fp/app-inicio.webp" alt="" width={640} height={1138} loading="lazy" unoptimized />
+              <Image className="fp-menu-phone fp-menu-phone-2" src="/fp/app-cardapio.webp" alt="" width={640} height={1138} loading="lazy" unoptimized />
+            </div>
+          </div>
+        </section>
+
         <a className="fp-band fp-band--insta" href={INSTAGRAM} target="_blank" rel="noopener noreferrer" aria-label="Nos siga no Instagram: @fornopaulista (abre em outra página)">
           <div className="fp-band-track" aria-hidden="true">
             {Array.from({ length: 2 }, (_, k) => (
@@ -495,10 +512,15 @@ export default function FornoPaulista() {
           </div>
         </a>
 
-        <section className="fp-menu" aria-labelledby="menu-titulo">
-          <div className="fp-menu-inner">
-            <h2 id="menu-titulo">Prefere escolher antes?</h2>
-            <a className="fp-btn fp-btn-wine" href={CARDAPIO} target="_blank" rel="noopener noreferrer">Ver cardápio online</a>
+        <section id="reservas" className="fp-res" aria-labelledby="res-titulo">
+          <div className="fp-res-inner">
+            <div className="fp-res-copy">
+              <p className="fp-eyebrow">Reservas</p>
+              <h2 id="res-titulo">Reserve sua mesa.</h2>
+              <p>Aniversário, encontro da família ou aquela pizza com os amigos: escolha a unidade, o número de pessoas, a data e o horário. A gente confirma pelo WhatsApp.</p>
+            </div>
+            {/* Reservas centralizadas no WhatsApp de eventos/reservas (+55 86 9819-4974) */}
+            <Reserva unidades={unidades.map((u) => ({ nome: u.nome, whatsapp: "558698194974" }))} />
           </div>
         </section>
       </main>
