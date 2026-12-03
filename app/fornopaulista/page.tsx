@@ -4,6 +4,7 @@ import { Bebas_Neue, Lexend, Libre_Caslon_Condensed } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { Year } from "../footer";
+import { Cart, MobileMenu, OrderBar } from "./mobile-ui";
 
 // Identidade própria da Forno Paulista (manual de identidade visual, set/2026):
 // vinho #541213 · vermelho vivo · off-white #F5F1E9. Fontes oficiais: Spalla (títulos) e Actay (apoio).
@@ -27,12 +28,16 @@ export const metadata: Metadata = {
 };
 
 // Dados das unidades: hub de pedidos do grupo (pedeforno.grupofornopaulista.com).
+// TODO(config): horario, whatsapp/telefone e servicos ficam vazios até haver os dados oficiais.
+// Campos vazios não aparecem no card. whatsapp: só dígitos com DDI (ex.: 5586...). servicos: ex. "Salão · Delivery · Retirada".
 const unidades = [
-  { slug: "fornopaulistaleste", nome: "Hugo Napoleão", endereco: "Rua Hugo Napoleão, 1778, Fátima", mapa: "https://maps.app.goo.gl/ULCJ1BwbcY5JpVh86" },
-  { slug: "fornopaulistadomseverino", nome: "Dom Severino", endereco: "Av. Dom Severino, 2710", mapa: "https://maps.app.goo.gl/3Uw6vJfbenHqwrxB7" },
-  { slug: "fornopaulistasul", nome: "Sul", endereco: "Av. Prof. Valter Alencar, 1068", mapa: "https://maps.app.goo.gl/aeuYFQM3SX1TRvdV7" },
-  { slug: "fornopaulistadirceu", nome: "Dirceu", endereco: "Av. Joaquim Nelson, 1971", mapa: "https://maps.app.goo.gl/GcuenyDuRwcSFLRQ6" },
+  { slug: "fornopaulistaleste", nome: "Hugo Napoleão", endereco: "Rua Hugo Napoleão, 1778, Fátima", mapa: "https://maps.app.goo.gl/ULCJ1BwbcY5JpVh86", horario: "", whatsapp: "", telefone: "", servicos: "" },
+  { slug: "fornopaulistadomseverino", nome: "Dom Severino", endereco: "Av. Dom Severino, 2710", mapa: "https://maps.app.goo.gl/3Uw6vJfbenHqwrxB7", horario: "", whatsapp: "", telefone: "", servicos: "" },
+  { slug: "fornopaulistasul", nome: "Sul", endereco: "Av. Prof. Valter Alencar, 1068", mapa: "https://maps.app.goo.gl/aeuYFQM3SX1TRvdV7", horario: "", whatsapp: "", telefone: "", servicos: "" },
+  { slug: "fornopaulistadirceu", nome: "Dirceu", endereco: "Av. Joaquim Nelson, 1971", mapa: "https://maps.app.goo.gl/GcuenyDuRwcSFLRQ6", horario: "", whatsapp: "", telefone: "", servicos: "" },
 ];
+// TODO(config): URL do Instagram da Forno Paulista (vazio = link oculto no rodapé).
+const INSTAGRAM = "";
 const pedido = (slug: string) => `https://fornopaulista.tuigoapp.com.br/${slug}/pedidos`;
 
 // Pilares: derivados do posicionamento da marca no manual.
@@ -51,10 +56,11 @@ const motion = (() => {
   }
 })();
 
+// TODO(ano): confirmar o ano do prêmio "Melhor pizzaria do Piauí" (iFood) e passar o rótulo para "ANO · iFood".
 const premios = [
   { k: "iFood", t: "Melhor pizzaria do Piauí", d: "Eleita pelo iFood.", art: "piaui" },
   { k: "2026 · iFood", t: "Top 5 maiores pizzarias do Nordeste", d: "Este ano, entre as cinco maiores da região.", art: "top5" },
-  { k: "Pizza Masters BR · 17/08/2026", t: "1º lugar, melhor pizzaria de Teresina", d: "Eleita no voto popular.", art: "masters" },
+  { k: "2026 · Pizza Masters BR", t: "1º lugar, melhor pizzaria de Teresina", d: "Eleita no voto popular, em 17/08/2026.", art: "masters" },
 ];
 
 const cardapio = ["Pizzas salgadas e doces", "Delícia Paulista", "Crostinis", "Bordinhas", "Esfirras doces e salgadas"];
@@ -189,6 +195,21 @@ function MedalPiaui({ className }: { className?: string }) {
   );
 }
 
+const NAV = [
+  { label: "A marca", href: "#marca" },
+  { label: "Unidades", href: "#unidades" },
+  { label: "Cardápio", href: CARDAPIO, external: true },
+  { label: "Grupo Forno", href: "/", internal: true },
+];
+
+const contatoLink = (u: (typeof unidades)[number]) => {
+  const wa = u.whatsapp.replace(/\D/g, "");
+  if (wa) return { href: `https://wa.me/${wa}`, label: "WhatsApp" };
+  const tel = u.telefone.replace(/[^\d+]/g, "");
+  if (tel) return { href: `tel:${tel}`, label: u.telefone };
+  return null;
+};
+
 export default function FornoPaulista() {
   return (
     <div className={`fp ${display.variable} ${sans.variable} ${badgeFont.variable}`}>
@@ -201,11 +222,15 @@ export default function FornoPaulista() {
             <span className="fp-logo-mask" role="img" aria-label="Forno Paulista Pizzaria" />
           </Link>
           <nav aria-label="Principal" className="fp-nav">
-            <a href="#marca">A marca</a>
-            <a href="#unidades">Unidades</a>
-            <a href={CARDAPIO} target="_blank" rel="noopener noreferrer">Cardápio</a>
-            <Link href="/">Grupo Forno</Link>
+            {NAV.map((n) =>
+              n.internal ? (
+                <Link key={n.label} href={n.href}>{n.label}</Link>
+              ) : (
+                <a key={n.label} href={n.href} {...(n.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{n.label}</a>
+              ),
+            )}
           </nav>
+          <MobileMenu items={NAV} orderHref="#unidades" />
         </div>
       </header>
 
@@ -251,31 +276,48 @@ export default function FornoPaulista() {
             </div>
           </div>
           <ul className="fp-prizes">
-            {premios.map((p, i) => (
-              <li key={p.t} className="fp-prize" style={{ "--i": i } as React.CSSProperties}>
-                <div className="fp-prize-art">
+            {premios.map((p) => (
+              <li key={p.t} className="fp-prize">
+                <div className={`fp-prize-art${p.art === "masters" ? " is-logo" : ""}`}>
                   {p.art === "piaui" && <MedalPiaui />}
                   {p.art === "top5" && <Image src="/fp/medalha-top5.webp" alt="Medalha: entre as Top 5 maiores do Nordeste, segundo o iFood" width={1072} height={1225} loading="lazy" unoptimized />}
                   {p.art === "masters" && <Image src="/fp/pizza-masters.png" alt="Pizza Masters + iFood" width={364} height={334} loading="lazy" unoptimized />}
                 </div>
-                <span className="fp-prize-k">{p.k}</span>
-                <h3>{p.t}</h3>
-                <p>{p.d}</p>
+                <div className="fp-prize-body">
+                  <span className="fp-prize-k">{p.k}</span>
+                  <h3>{p.t}</h3>
+                  <p>{p.d}</p>
+                </div>
               </li>
             ))}
           </ul>
         </section>
 
         <section id="historia" className="fp-hist" aria-labelledby="hist-titulo">
+          <span className="fp-hist-mark" aria-hidden="true">2017</span>
           <div className="fp-hist-inner">
-            <Image className="fp-hist-photo" src="/fp/foto-fumaca.jpg" alt="Pizza artesanal fumegante, com uma fatia sendo levantada por mãos de luvas pretas" width={1331} height={2000} loading="lazy" unoptimized />
-            <div>
+            <div className="fp-hist-collage">
+              <Image className="fp-hist-photo" src="/fp/foto-fumaca.jpg" alt="Pizza artesanal fumegante, com uma fatia sendo levantada por mãos de luvas pretas" width={1331} height={2000} loading="lazy" unoptimized />
+              <Image className="fp-hist-photo2" src="/fp/foto-queijo.jpg" alt="Pizza artesanal com queijo derretido sendo servida" width={1331} height={2000} loading="lazy" unoptimized />
+              <svg className="fp-hist-seal" viewBox="0 0 120 120" aria-hidden="true">
+                <defs><path id="hs" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" /></defs>
+                <circle cx="60" cy="60" r="58" fill="#ef2c2e" />
+                <text fontSize="11" fontWeight="700" letterSpacing="3.2" fill="#f5f1e9" fontFamily="var(--fp-sans)"><textPath href="#hs">FORNO PAULISTA · DESDE 2017 · PIZZARIA ·</textPath></text>
+                <path d="M60 38 80 78H40Z" fill="#f5f1e9" />
+              </svg>
+            </div>
+            <div className="fp-hist-body">
               <p className="fp-eyebrow fp-eyebrow-red">Nossa história</p>
               <p className="fp-date" aria-label="26 de julho de 2017">26.07.2017</p>
-              <h2 id="hist-titulo">Nasceu com uma proposta simples.</h2>
+              <h2 id="hist-titulo">Nasceu com<br />uma proposta simples.</h2>
               <p className="fp-hist-text">
                 No dia 26 de julho de 2017 nasceu a primeira unidade da Forno Paulista. A proposta era simples: oferecer pizzas artesanais com ingredientes de qualidade e sabores que Teresina ainda não conhecia.
               </p>
+              <ul className="fp-facts">
+                <li><strong>2017</strong><span>primeira unidade</span></li>
+                <li><strong>4</strong><span>unidades em Teresina</span></li>
+                <li><strong>1º</strong><span>lugar, melhor pizzaria de Teresina</span></li>
+              </ul>
             </div>
           </div>
         </section>
@@ -303,7 +345,12 @@ export default function FornoPaulista() {
               </p>
               <ol className="fp-list">
                 {cardapio.map((c) => (
-                  <li key={c}>{c}</li>
+                  <li key={c}>
+                    <a href={CARDAPIO} target="_blank" rel="noopener noreferrer">
+                      <span>{c}</span>
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                    </a>
+                  </li>
                 ))}
               </ol>
             </div>
@@ -349,17 +396,23 @@ export default function FornoPaulista() {
             <p className="fp-eyebrow">Onde estamos</p>
             <h2 id="unidades-titulo">Escolha sua unidade.</h2>
             <ul className="fp-grid">
-              {unidades.map((u, i) => (
-                <li key={u.slug} className="fp-card">
-                  <span className="fp-card-n">{String(i + 1).padStart(2, "0")}</span>
-                  <h3>{u.nome}</h3>
-                  <p className="fp-addr">{u.endereco}</p>
-                  <div className="fp-card-links">
-                    <a className="fp-btn fp-btn-red" href={pedido(u.slug)} target="_blank" rel="noopener noreferrer" aria-label={`Fazer pedido na unidade ${u.nome}`}><svg className="fp-cart" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4" /><circle cx="18" cy="20" r="1.4" /><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20.5 7H6" /></svg>Fazer pedido</a>
-                    <a className="fp-link" href={u.mapa} target="_blank" rel="noopener noreferrer" aria-label={`Ver a unidade ${u.nome} no mapa`}>Ver no mapa</a>
-                  </div>
-                </li>
-              ))}
+              {unidades.map((u, i) => {
+                const contato = contatoLink(u);
+                return (
+                  <li key={u.slug} className="fp-card">
+                    <span className="fp-card-n">{String(i + 1).padStart(2, "0")}</span>
+                    <h3>{u.nome}</h3>
+                    <p className="fp-addr">{u.endereco}</p>
+                    {u.horario && <p className="fp-meta">Horário: {u.horario}</p>}
+                    {u.servicos && <p className="fp-meta">{u.servicos}</p>}
+                    {contato && <a className="fp-meta fp-meta-link" href={contato.href} target="_blank" rel="noopener noreferrer">{contato.label}</a>}
+                    <div className="fp-card-links">
+                      <a className="fp-btn fp-btn--md fp-btn-red" href={pedido(u.slug)} target="_blank" rel="noopener noreferrer" aria-label={`Fazer pedido na unidade ${u.nome}`}><Cart />Fazer pedido</a>
+                      <a className="fp-link" href={u.mapa} target="_blank" rel="noopener noreferrer" aria-label={`Ver a unidade ${u.nome} no mapa`}>Ver no mapa</a>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </section>
@@ -367,7 +420,7 @@ export default function FornoPaulista() {
         <section className="fp-menu" aria-labelledby="menu-titulo">
           <div className="fp-menu-inner">
             <h2 id="menu-titulo">Prefere escolher antes?</h2>
-            <a className="fp-btn fp-btn-cream" href={CARDAPIO} target="_blank" rel="noopener noreferrer">Ver cardápio online</a>
+            <a className="fp-btn fp-btn-wine" href={CARDAPIO} target="_blank" rel="noopener noreferrer">Ver cardápio online</a>
           </div>
         </section>
       </main>
@@ -377,14 +430,27 @@ export default function FornoPaulista() {
           <span className="fp-logo-mask fp-logo-foot" role="img" aria-label="Forno Paulista Pizzaria" />
           <nav aria-label="Rodapé">
             <a href="#inicio">Início</a>
+            <a href="#marca">A marca</a>
             <a href="#unidades">Unidades</a>
+            <a href={CARDAPIO} target="_blank" rel="noopener noreferrer">Cardápio</a>
             <Link href="/">Grupo Forno</Link>
+            {INSTAGRAM && <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram</a>}
           </nav>
         </div>
+        <ul className="fp-foot-units" aria-label="Unidades">
+          {unidades.map((u) => (
+            <li key={u.slug}>
+              <strong>{u.nome}</strong>
+              <span>{u.endereco}</span>
+            </li>
+          ))}
+        </ul>
         <p className="fp-copy">
           Forno Paulista Pizzaria é uma marca do Grupo Forno · © <Year /> Grupo Forno. Todos os direitos reservados.
         </p>
       </footer>
+
+      <OrderBar orderHref="#unidades" menuHref={CARDAPIO} />
     </div>
   );
 }
