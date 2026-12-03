@@ -2,9 +2,10 @@ import { readdirSync } from "node:fs";
 import type { Metadata } from "next";
 import { Bebas_Neue, Lexend, Libre_Caslon_Condensed } from "next/font/google";
 import Image from "next/image";
+import type React from "react";
 import Link from "next/link";
 import { Year } from "../footer";
-import { Cart, MobileMenu, Out, OrderBar, WhatsApp } from "./mobile-ui";
+import { Cart, MobileMenu, CountUp, GoogleG, Out, OrderBar, RevFx, WhatsApp } from "./mobile-ui";
 
 // Identidade própria da Forno Paulista (manual de identidade visual, set/2026):
 // vinho #541213 · vermelho vivo · off-white #F5F1E9. Fontes oficiais: Spalla (títulos) e Actay (apoio).
@@ -31,13 +32,25 @@ export const metadata: Metadata = {
 // TODO(config): horario, whatsapp/telefone e servicos ficam vazios até haver os dados oficiais.
 // Campos vazios não aparecem no card. whatsapp: só dígitos com DDI (ex.: 5586...). servicos: ex. "Salão · Delivery · Retirada".
 const unidades = [
-  { slug: "fornopaulistaleste", nome: "Hugo Napoleão", endereco: "Rua Hugo Napoleão, 1778, Fátima", mapa: "https://maps.app.goo.gl/ULCJ1BwbcY5JpVh86", horario: "", whatsapp: "5586995709028", telefone: "", servicos: "" },
-  { slug: "fornopaulistadomseverino", nome: "Dom Severino", endereco: "Av. Dom Severino, 2710", mapa: "https://maps.app.goo.gl/3Uw6vJfbenHqwrxB7", horario: "", whatsapp: "558688652928", telefone: "", servicos: "" },
-  { slug: "fornopaulistasul", nome: "Sul", endereco: "Av. Prof. Valter Alencar, 1068", mapa: "https://maps.app.goo.gl/aeuYFQM3SX1TRvdV7", horario: "", whatsapp: "558695428466", telefone: "", servicos: "" },
-  { slug: "fornopaulistadirceu", nome: "Dirceu", endereco: "Av. Joaquim Nelson, 1971", mapa: "https://maps.app.goo.gl/GcuenyDuRwcSFLRQ6", horario: "", whatsapp: "558681853000", telefone: "", servicos: "" },
+  { slug: "fornopaulistaleste", nota: "4,4", avals: 1264, nome: "Hugo Napoleão", endereco: "Rua Hugo Napoleão, 1778, Fátima", mapa: "https://maps.app.goo.gl/ULCJ1BwbcY5JpVh86", horario: "", whatsapp: "5586995709028", telefone: "", servicos: "" },
+  { slug: "fornopaulistadomseverino", nota: "4,3", avals: 584, nome: "Dom Severino", endereco: "Av. Dom Severino, 2710", mapa: "https://maps.app.goo.gl/3Uw6vJfbenHqwrxB7", horario: "", whatsapp: "558688652928", telefone: "", servicos: "" },
+  { slug: "fornopaulistasul", nota: "4,6", avals: 878, nome: "Sul", endereco: "Av. Prof. Valter Alencar, 1068", mapa: "https://maps.app.goo.gl/aeuYFQM3SX1TRvdV7", horario: "", whatsapp: "558695428466", telefone: "", servicos: "" },
+  { slug: "fornopaulistadirceu", nota: "4,6", avals: 399, nome: "Dirceu", endereco: "Av. Joaquim Nelson, 1971", mapa: "https://maps.app.goo.gl/GcuenyDuRwcSFLRQ6", horario: "", whatsapp: "558681853000", telefone: "", servicos: "" },
 ];
-// TODO(config): URL do Instagram da Forno Paulista (vazio = link oculto no rodapé).
-const INSTAGRAM = "";
+const INSTAGRAM = "https://www.instagram.com/fornopaulista";
+// Avaliações reais do Google Maps (texto original, sem edição). Notas/totais lidos nas páginas das unidades.
+const avaliacoes = [
+  { nome: "Vilmara Sales", unidade: "Dirceu", texto: "Contratamos a Forno Paulista para fornecer as pizzas do nosso evento corporativo e ficamos muito satisfeitos com a experiência! Mesmo diante de um imprevisto da nossa parte, eles nos atenderam prontamente, sem colocar qualquer dificuldade, e entregaram tudo conforme o combinado. As pizzas estavam deliciosas e todos amaram! Com certeza, contaremos com a Forno Paulista novamente em nossos próximos eventos." },
+  { nome: "Riyadh Levi", unidade: "Hugo Napoleão", texto: "Pizza excelente, massa fina, bem recheada e bastante suculenta. Degustei as pizzas acompanhado de uma cajuina espetacular de tão gelada, tive que pedir outra. Contudo, para mim estava tudo caprichado e saboroso, sem falar do atendimento atencioso que tive. No geral, recomendo." },
+  { nome: "Airton Costa", unidade: "Dirceu", texto: "Gostei muito do ambiente. A moça que me atendeu foi muito simpática e além disso a pizza estava bem recheada e uma delícia. Voltarei mais vezes." },
+  { nome: "Lud", unidade: "Dom Severino", texto: "Encontrei essa pizzaria por acaso e aproveitei para conhecer. Pedi uma pizza nordestina com mussarela para viagem. Fui bem atendida e meu pedido ficou pronto entre 20 a 25 min. Gostei da pizza." },
+  { nome: "Victor Geovane", unidade: "Dirceu", texto: "Pizza estava simplimente fantástica Maria bonita delícia N poderia de fala atendente Glicia ela eh profissional Nota 10 seu atendimento voltarei mas vezes 🥇👍🏼" },
+  { nome: "Rafael Lacerda", unidade: "Sul", texto: "Foi uma boa experiência! Vânia Cristina, muito bom o atendimento." },
+  { nome: "Antonio Carlos da Silva", unidade: "Sul", texto: "Atendente Lorena, muito prestativo e uma excelente audição. Parabéns a Pizzaria Forno Paulista." },
+];
+const totalAvals = unidades.reduce((t, u) => t + u.avals, 0);
+const fmt = (n: number) => n.toLocaleString("pt-BR");
+
 const pedido = (slug: string) => `https://fornopaulista.tuigoapp.com.br/${slug}/pedidos`;
 
 // Pilares: derivados do posicionamento da marca no manual.
@@ -197,6 +210,7 @@ function MedalPiaui({ className }: { className?: string }) {
 
 const NAV = [
   { label: "A marca", href: "#marca" },
+  { label: "Avaliações", href: "#avaliacoes" },
   { label: "Unidades", href: "#unidades" },
   { label: "Cardápio", href: CARDAPIO, external: true },
   { label: "Grupo Forno", href: "/", internal: true },
@@ -391,6 +405,60 @@ export default function FornoPaulista() {
           </ol>
         </section>
 
+        <section id="avaliacoes" className="fp-rev" aria-labelledby="rev-titulo">
+          <RevFx id="avaliacoes" />
+          <Mandala className="fp-mandala fp-rev-mandala" />
+          <div className="fp-rev-head">
+            <div className="fp-rev-intro">
+              <p className="fp-eyebrow fp-rv" style={{ "--d": "0ms" } as React.CSSProperties}>Avaliações</p>
+              <h2 id="rev-titulo" className="fp-rv" style={{ "--d": "80ms" } as React.CSSProperties}>Quem prova,<br />recomenda.</h2>
+              <p className="fp-rev-total fp-rv" style={{ "--d": "160ms" } as React.CSSProperties}>
+                <GoogleG />
+                <span className="fp-rev-big"><CountUp to={totalAvals} /></span>
+                <span className="fp-rev-cap">avaliações no Google,<br />somando as quatro unidades</span>
+              </p>
+            </div>
+            <ul className="fp-rev-units" aria-label="Nota de cada unidade no Google">
+              {unidades.map((u, i) => (
+                <li key={u.slug} className="fp-rv" style={{ "--d": `${240 + i * 90}ms` } as React.CSSProperties}>
+                  <a href={u.mapa} target="_blank" rel="noopener noreferrer" aria-label={`${u.nome}: nota ${u.nota} em ${fmt(u.avals)} avaliações no Google. Abrir no Google Maps`}>
+                    <span className="fp-ring" style={{ "--p": parseFloat(u.nota.replace(",", ".")) / 5 } as React.CSSProperties}>
+                      <svg viewBox="0 0 64 64" aria-hidden="true"><circle className="fp-ring-bg" cx="32" cy="32" r="27" /><circle className="fp-ring-fg" cx="32" cy="32" r="27" pathLength="1" /></svg>
+                      <b>{u.nota}</b>
+                    </span>
+                    <span className="fp-rev-un"><strong>{u.nome}</strong><small>{fmt(u.avals)} avaliações</small></span>
+                    <Out />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="fp-rev-rows">
+            <div className="fp-rev-marquee">
+              {[0, 1].map((k) => (
+                <ul key={k} className="fp-rev-track" {...(k ? { "aria-hidden": true } : { "aria-label": "Avaliações de clientes no Google" })}>
+                  {avaliacoes.map((r) => (
+                    <li key={r.nome} className="fp-rev-card">
+                      <span className="fp-rev-quote" aria-hidden="true">&ldquo;</span>
+                      <div className="fp-rev-top">
+                        <div className="fp-rev-stars" role="img" aria-label="5 estrelas">
+                          {[0, 1, 2, 3, 4].map((n) => <span key={n} style={{ "--i": n } as React.CSSProperties}>★</span>)}
+                        </div>
+                        <GoogleG />
+                      </div>
+                      <p className="fp-rev-text">{r.texto}</p>
+                      <div className="fp-rev-by">
+                        <span className="fp-rev-av" aria-hidden="true">{r.nome[0]}</span>
+                        <span><strong>{r.nome}</strong><small>Forno Paulista {r.unidade}</small></span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="unidades" className="fp-units" aria-labelledby="unidades-titulo">
           <div className="fp-units-inner">
             <p className="fp-eyebrow">Onde estamos</p>
@@ -416,6 +484,16 @@ export default function FornoPaulista() {
             </ul>
           </div>
         </section>
+
+        <a className="fp-band fp-band--insta" href={INSTAGRAM} target="_blank" rel="noopener noreferrer" aria-label="Nos siga no Instagram: @fornopaulista (abre em outra página)">
+          <div className="fp-band-track" aria-hidden="true">
+            {Array.from({ length: 2 }, (_, k) => (
+              <span key={k}>
+                Nos siga no Instagram <i /> @fornopaulista <i /> Nos siga no Instagram <i /> @fornopaulista <i /> Nos siga no Instagram <i /> @fornopaulista <i />
+              </span>
+            ))}
+          </div>
+        </a>
 
         <section className="fp-menu" aria-labelledby="menu-titulo">
           <div className="fp-menu-inner">
