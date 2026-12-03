@@ -61,9 +61,9 @@ const cardapio = ["Pizzas salgadas e doces", "Delícia Paulista", "Crostinis", "
 
 const fotos = [
   { src: "/fp/foto-salame.jpg", alt: "Pizza de salame com cebola roxa, geleia escura e creme de queijo maçaricado", w: 1331, h: 2000 },
+  { src: "/fp/foto-borda.jpg", alt: "Borda dourada de pizza com manjericão, tomate e creme de queijo", w: 1331, h: 2000 },
   { src: "/fp/foto-cremes.jpg", alt: "Pizza de salame com fios de creme de queijo maçaricado e pimentas", w: 2000, h: 1331 },
   { src: "/fp/foto-carne.jpg", alt: "Detalhe de pizza com carne, creme de queijo e tomate cereja", w: 1331, h: 2000 },
-  { src: "/fp/foto-borda.jpg", alt: "Borda dourada de pizza com manjericão, tomate e creme de queijo", w: 1331, h: 2000 },
 ];
 
 const ld = {
