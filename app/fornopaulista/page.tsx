@@ -1,0 +1,390 @@
+import { readdirSync } from "node:fs";
+import type { Metadata } from "next";
+import { Bebas_Neue, Lexend, Libre_Caslon_Condensed } from "next/font/google";
+import Image from "next/image";
+import Link from "next/link";
+import { Year } from "../footer";
+
+// Identidade própria da Forno Paulista (manual de identidade visual, set/2026):
+// vinho #541213 · vermelho vivo · off-white #F5F1E9. Fontes oficiais: Spalla (títulos) e Actay (apoio).
+// Spalla e Actay não estão no Google Fonts: usamos substitutas de desenho próximo até haver os arquivos oficiais.
+const display = Libre_Caslon_Condensed({ variable: "--fp-display", weight: ["600", "700"], subsets: ["latin"] });
+const sans = Lexend({ variable: "--fp-sans", subsets: ["latin"] });
+// Bebas Neue só no selo do iFood (a tipografia do selo original é condensada, em caixa alta).
+const badgeFont = Bebas_Neue({ variable: "--fp-badge", weight: "400", subsets: ["latin"] });
+
+const SITE = "https://www.grupofornopaulista.com";
+const CARDAPIO = "https://cardapio.grupofornopaulista.com/";
+const title = "Forno Paulista Pizzaria | Grupo Forno";
+const description = "Forno Paulista Pizzaria: pizzas artesanais desde 2017, Super Restaurante iFood e 1º lugar de melhor pizzaria de Teresina. Escolha a unidade e faça seu pedido.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: `${SITE}/fornopaulista` },
+  openGraph: { type: "website", locale: "pt_BR", url: "/fornopaulista", siteName: "Grupo Forno", title, description },
+  twitter: { card: "summary_large_image", title, description },
+};
+
+// Dados das unidades: hub de pedidos do grupo (pedeforno.grupofornopaulista.com).
+const unidades = [
+  { slug: "fornopaulistaleste", nome: "Hugo Napoleão", endereco: "Rua Hugo Napoleão, 1778, Fátima", mapa: "https://maps.app.goo.gl/ULCJ1BwbcY5JpVh86" },
+  { slug: "fornopaulistadomseverino", nome: "Dom Severino", endereco: "Av. Dom Severino, 2710", mapa: "https://maps.app.goo.gl/3Uw6vJfbenHqwrxB7" },
+  { slug: "fornopaulistasul", nome: "Sul", endereco: "Av. Prof. Valter Alencar, 1068", mapa: "https://maps.app.goo.gl/aeuYFQM3SX1TRvdV7" },
+  { slug: "fornopaulistadirceu", nome: "Dirceu", endereco: "Av. Joaquim Nelson, 1971", mapa: "https://maps.app.goo.gl/GcuenyDuRwcSFLRQ6" },
+];
+const pedido = (slug: string) => `https://fornopaulista.tuigoapp.com.br/${slug}/pedidos`;
+
+// Pilares: derivados do posicionamento da marca no manual.
+const pilares = [
+  { n: "01", t: "Qualidade do ingrediente", d: "Dedicação obsessiva à qualidade, da escolha dos ingredientes ao preparo." },
+  { n: "02", t: "Padrão em cada unidade", d: "Precisão nos processos e padronização rigorosa: a mesma pizza em qualquer unidade." },
+  { n: "03", t: "Delivery ágil, atendimento próximo", d: "Agilidade e alta escala no delivery, com atendimento humanizado." },
+];
+
+// Vídeos curtos (motions) da seção "Cardápio": basta colocar .mp4/.webm em public/fp/motion/.
+const motion = (() => {
+  try {
+    return readdirSync(`${process.cwd()}/public/fp/motion`).filter((f) => /\.(mp4|webm)$/i.test(f)).sort();
+  } catch {
+    return [];
+  }
+})();
+
+const premios = [
+  { k: "iFood", t: "Melhor pizzaria do Piauí", d: "Eleita pelo iFood.", art: "piaui" },
+  { k: "2026 · iFood", t: "Top 5 maiores pizzarias do Nordeste", d: "Este ano, entre as cinco maiores da região.", art: "top5" },
+  { k: "Pizza Masters BR · 17/08/2026", t: "1º lugar, melhor pizzaria de Teresina", d: "Eleita no voto popular.", art: "masters" },
+];
+
+const cardapio = ["Pizzas salgadas e doces", "Delícia Paulista", "Crostinis", "Bordinhas", "Esfirras doces e salgadas"];
+
+const fotos = [
+  { src: "/fp/foto-salame.jpg", alt: "Pizza de salame com cebola roxa, geleia escura e creme de queijo maçaricado", w: 1331, h: 2000 },
+  { src: "/fp/foto-cremes.jpg", alt: "Pizza de salame com fios de creme de queijo maçaricado e pimentas", w: 2000, h: 1331 },
+  { src: "/fp/foto-carne.jpg", alt: "Detalhe de pizza com carne, creme de queijo e tomate cereja", w: 1331, h: 2000 },
+  { src: "/fp/foto-borda.jpg", alt: "Borda dourada de pizza com manjericão, tomate e creme de queijo", w: 1331, h: 2000 },
+];
+
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": unidades.map((u) => ({
+    "@type": "Restaurant",
+    name: `Forno Paulista Pizzaria, unidade ${u.nome}`,
+    url: `${SITE}/fornopaulista`,
+    foundingDate: "2017-07-26",
+    hasMap: u.mapa,
+    address: { "@type": "PostalAddress", streetAddress: u.endereco },
+    parentOrganization: { "@type": "Organization", name: "Grupo Forno", url: `${SITE}/` },
+  })),
+};
+
+// Mandala do símbolo (grafismo do manual): anéis de fatias com a coroa voltada para fora.
+const RINGS = [
+  { n: 8, r: 70, s: 34 },
+  { n: 16, r: 140, s: 38 },
+  { n: 24, r: 210, s: 42 },
+  { n: 32, r: 280, s: 46 },
+];
+function Mandala({ className }: { className?: string }) {
+  return (
+    <div className={className} aria-hidden="true">
+      {RINGS.map((ring, k) =>
+        Array.from({ length: ring.n }, (_, i) => (
+          <span
+            key={`${k}-${i}`}
+            className="fp-sym"
+            style={{
+              width: ring.s,
+              height: ring.s * 1.32,
+              transform: `rotate(${(360 / ring.n) * i + (k % 2 ? 360 / ring.n / 2 : 0)}deg) translateY(-${ring.r}px)`,
+              animationDelay: `${k * 90 + i * 12}ms`,
+            }}
+          />
+        )),
+      )}
+    </div>
+  );
+}
+
+// Selo "Super Restaurante" do iFood, redesenhado em vetor a partir da arte original (sem ano).
+// Contorno com 12 lóbulos: raio (em um viewBox de 200) a cada 1° do vale ao pico, medido no selo original.
+const LOBE = [86.8, 87.15, 88.1, 89.4, 90.8, 91.7, 92.5, 93.45, 94.2, 94.7, 95.05, 95.6, 95.75, 95.85, 96.05];
+const SCALLOP = Array.from({ length: 360 }, (_, i) => {
+  const e = Math.abs(((i + 15) % 30) - 15); // distância (°) ao pico mais próximo
+  const d = Math.min(Math.max(15 - e - 0.5, 0), 14);
+  const k = Math.floor(d);
+  const rr = LOBE[k] + (LOBE[Math.min(k + 1, 14)] - LOBE[k]) * (d - k);
+  const a = ((i - 90) * Math.PI) / 180;
+  return `${(100 + rr * Math.cos(a)).toFixed(2)},${(100 + rr * Math.sin(a)).toFixed(2)}`;
+}).join(" ");
+const STAR = Array.from({ length: 10 }, (_, i) => {
+  const a = -Math.PI / 2 + (i * Math.PI) / 5;
+  const rr = i % 2 ? 19.5 : 39;
+  return `${(100 + rr * Math.cos(a)).toFixed(2)},${(98.1 + rr * Math.sin(a)).toFixed(2)}`;
+}).join(" ");
+function SuperBadge({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 200 200" role="img" aria-label="Super Restaurante iFood">
+      <defs>
+        <path id="sb-top" d="M 44.8 100 A 55.2 55.2 0 0 1 155.2 100" />
+        <path id="sb-bot" d="M 26.5 100 A 73.5 73.5 0 0 0 173.5 100" />
+      </defs>
+      <polygon points={SCALLOP} fill="#f50005" />
+      <polygon points={STAR} fill="#fff" />
+      <g fill="#fff" style={{ fontFamily: "var(--fp-badge), 'Bebas Neue', Impact, sans-serif" }} fontSize="26" textAnchor="middle">
+        <text textLength="116.4" lengthAdjust="spacingAndGlyphs"><textPath href="#sb-top" startOffset="50%">SOMOS UM SUPER</textPath></text>
+        <text textLength="156.5" lengthAdjust="spacing"><textPath href="#sb-bot" startOffset="50%">RESTAURANTE</textPath></text>
+      </g>
+    </svg>
+  );
+}
+
+// Medalha dourada "Melhor pizzaria do Piauí", no mesmo estilo da medalha Top 5 do iFood.
+const SEAL = Array.from({ length: 360 }, (_, i) => {
+  const rr = 88 + 5 * Math.cos((i * 24 * Math.PI) / 180);
+  const a = ((i - 90) * Math.PI) / 180;
+  return `${(100 + rr * Math.cos(a)).toFixed(2)},${(100 + rr * Math.sin(a)).toFixed(2)}`;
+}).join(" ");
+const STUDS = Array.from({ length: 28 }, (_, i) => {
+  const a = (i / 28) * Math.PI * 2;
+  return [100 + 63 * Math.cos(a), 100 + 63 * Math.sin(a)] as const;
+});
+function MedalPiaui({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 200 256" role="img" aria-label="Melhor pizzaria do Piauí, segundo o iFood">
+      <defs>
+        <linearGradient id="md-gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fbe583" />
+          <stop offset=".5" stopColor="#e9b02a" />
+          <stop offset="1" stopColor="#b9780c" />
+        </linearGradient>
+        <linearGradient id="md-face" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fbe98e" />
+          <stop offset="1" stopColor="#eab932" />
+        </linearGradient>
+        <linearGradient id="md-red" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#a30000" />
+          <stop offset=".6" stopColor="#d10a0a" />
+          <stop offset="1" stopColor="#930000" />
+        </linearGradient>
+      </defs>
+      <polygon points="62,128 108,140 94,238 75,218 50,244" fill="url(#md-red)" stroke="url(#md-gold)" strokeWidth="3" strokeLinejoin="round" />
+      <polygon points="138,128 92,140 106,238 125,218 150,244" fill="url(#md-red)" stroke="url(#md-gold)" strokeWidth="3" strokeLinejoin="round" />
+      <polygon points={SEAL} fill="url(#md-gold)" />
+      <circle cx="100" cy="100" r="74" fill="none" stroke="#fff3b0" strokeOpacity=".7" strokeWidth="1.5" />
+      <circle cx="100" cy="100" r="71" fill="url(#md-face)" stroke="#c88a14" strokeWidth="2" />
+      {STUDS.map(([x, y], i) => (
+        <circle key={i} cx={x.toFixed(1)} cy={y.toFixed(1)} r="2.6" fill="url(#md-gold)" stroke="#b9780c" strokeWidth=".6" />
+      ))}
+      <circle cx="100" cy="100" r="55" fill="none" stroke="#c88a14" strokeWidth="1" strokeOpacity=".7" />
+      <g textAnchor="middle" fontWeight="800" style={{ fontFamily: "var(--fp-sans), system-ui, sans-serif" }}>
+        <text x="100" y="72" fontSize="9" fill="#d10a0a">ELEITA A</text>
+        <text x="100" y="93" fontSize="20" fill="#4a0a0a">MELHOR</text>
+        <text x="100" y="108" fontSize="10.5" fill="#d10a0a">PIZZARIA DO</text>
+        <text x="100" y="129" fontSize="23" fill="#e00505">PIAUÍ</text>
+        <text x="100" y="142" fontSize="6.6" fill="#4a0a0a" letterSpacing=".4">SEGUNDO O <tspan fill="#d10a0a" fontStyle="italic">iFood</tspan></text>
+      </g>
+    </svg>
+  );
+}
+
+export default function FornoPaulista() {
+  return (
+    <div className={`fp ${display.variable} ${sans.variable} ${badgeFont.variable}`}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <a className="skip" href="#conteudo">Ir para o conteúdo</a>
+
+      <header className="fp-header">
+        <div className="fp-header-row">
+          <Link href="/fornopaulista" className="fp-brand" aria-label="Forno Paulista Pizzaria, início">
+            <span className="fp-logo-mask" role="img" aria-label="Forno Paulista Pizzaria" />
+          </Link>
+          <nav aria-label="Principal" className="fp-nav">
+            <a href="#marca">A marca</a>
+            <a href="#unidades">Unidades</a>
+            <a href={CARDAPIO} target="_blank" rel="noopener noreferrer">Cardápio</a>
+            <Link href="/">Grupo Forno</Link>
+          </nav>
+        </div>
+      </header>
+
+      <main id="conteudo">
+        <section id="inicio" className="fp-hero">
+          <Mandala className="fp-mandala" />
+          <div className="fp-hero-inner">
+            <p className="fp-eyebrow">Pizzaria · desde 2017</p>
+            <h1>Convivência em volta da pizza.</h1>
+            <p className="fp-sub">
+              Qualidade de ingrediente, precisão nos processos e atendimento próximo, em quatro unidades e no delivery.
+            </p>
+            <div className="fp-cta">
+              <a className="fp-btn fp-btn-cream" href="#unidades">Escolher unidade</a>
+              <a className="fp-btn fp-btn-ghost" href={CARDAPIO} target="_blank" rel="noopener noreferrer">Ver cardápio</a>
+            </div>
+          </div>
+          <div className="fp-hero-pizzas" aria-hidden="true">
+            <Image className="fp-pz fp-pz-1" src="/fp/hero-pizza-1.webp" alt="" width={1014} height={1013} preload unoptimized />
+            <Image className="fp-pz fp-pz-2" src="/fp/hero-pizza-2.webp" alt="" width={1039} height={1018} preload unoptimized />
+          </div>
+        </section>
+
+        <div className="fp-band" aria-hidden="true">
+          <div className="fp-band-track">
+            {Array.from({ length: 2 }, (_, k) => (
+              <span key={k}>
+                Forno Paulista <i /> Pizzaria <i /> Desde 2017 <i /> Forno Paulista <i /> Pizzaria <i /> Desde 2017 <i />
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <section className="fp-award" aria-labelledby="award-titulo">
+          <div className="fp-award-inner">
+            <SuperBadge className="fp-badge" />
+            <div>
+              <p className="fp-eyebrow">Reconhecimento</p>
+              <h2 id="award-titulo">Super Restaurante iFood.</h2>
+              <p className="fp-award-text">
+                Uma pizzaria reconhecida por quem pede, por quem prova e por quem vota.
+              </p>
+            </div>
+          </div>
+          <ul className="fp-prizes">
+            {premios.map((p, i) => (
+              <li key={p.t} className="fp-prize" style={{ "--i": i } as React.CSSProperties}>
+                <div className="fp-prize-art">
+                  {p.art === "piaui" && <MedalPiaui />}
+                  {p.art === "top5" && <Image src="/fp/medalha-top5.webp" alt="Medalha: entre as Top 5 maiores do Nordeste, segundo o iFood" width={1072} height={1225} loading="lazy" unoptimized />}
+                  {p.art === "masters" && <Image src="/fp/pizza-masters.png" alt="Pizza Masters + iFood" width={364} height={334} loading="lazy" unoptimized />}
+                </div>
+                <span className="fp-prize-k">{p.k}</span>
+                <h3>{p.t}</h3>
+                <p>{p.d}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="historia" className="fp-hist" aria-labelledby="hist-titulo">
+          <div className="fp-hist-inner">
+            <Image className="fp-hist-photo" src="/fp/foto-fumaca.jpg" alt="Pizza artesanal fumegante, com uma fatia sendo levantada por mãos de luvas pretas" width={1331} height={2000} loading="lazy" unoptimized />
+            <div>
+              <p className="fp-eyebrow fp-eyebrow-red">Nossa história</p>
+              <p className="fp-date" aria-label="26 de julho de 2017">26.07.2017</p>
+              <h2 id="hist-titulo">Nasceu com uma proposta simples.</h2>
+              <p className="fp-hist-text">
+                No dia 26 de julho de 2017 nasceu a primeira unidade da Forno Paulista. A proposta era simples: oferecer pizzas artesanais com ingredientes de qualidade e sabores que Teresina ainda não conhecia.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="fp-family" aria-labelledby="family-titulo">
+          <div className="fp-family-bg" aria-hidden="true">
+            {[1, 2, 3].map((n) => (
+              <Image key={n} src={`/fp/familia-${n}.webp`} alt="" width={1600} height={1080} loading="lazy" unoptimized />
+            ))}
+          </div>
+          <div className="fp-family-inner">
+            <p className="fp-eyebrow">Em família</p>
+            <h2 id="family-titulo">Toda comemoração pede pizza.</h2>
+            <p className="fp-family-text">A Forno Paulista nasceu das comemorações em família, sempre em volta da pizza.</p>
+          </div>
+        </section>
+
+        <section id="cardapio" className="fp-more" aria-labelledby="more-titulo">
+          <div className="fp-more-inner">
+            <div>
+              <p className="fp-eyebrow">Cardápio</p>
+              <h2 id="more-titulo">Muito além<br />da pizza.</h2>
+              <p className="fp-more-text">
+                A Forno Paulista não vende só pizzas: o cardápio é grande, para todo momento da mesa.
+              </p>
+              <ol className="fp-list">
+                {cardapio.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ol>
+            </div>
+            {motion.length > 0 && (
+              <div className="fp-motion" aria-hidden="true">
+                {motion.slice(0, 3).map((f) => (
+                  <video key={f} src={`/fp/motion/${f}`} autoPlay muted loop playsInline preload="metadata" />
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+
+        <section id="marca" className="fp-marca" aria-labelledby="marca-titulo">
+          <div className="fp-marca-inner has-motion">
+            <div className="fp-selo" role="img" aria-label="Selo da Forno Paulista Pizzaria, 2017" />
+            <div>
+              <p className="fp-eyebrow fp-eyebrow-red">A marca</p>
+              <h2 id="marca-titulo">Uma fatia que virou símbolo.</h2>
+              <p className="fp-marca-text">
+                Inspirado na fatia de pizza, o ícone traz a coroa da tradição e da qualidade, e faz alusão a um forno a lenha. Organização, simetria e movimento: um totem.
+              </p>
+            </div>
+            <div className="fp-fotos">
+              {fotos.map((f) => (
+                <Image key={f.src} src={f.src} alt={f.alt} width={f.w} height={f.h} loading="lazy" unoptimized />
+              ))}
+            </div>
+          </div>
+          <ol className="fp-pilares">
+            {pilares.map((p) => (
+              <li key={p.n}>
+                <span className="fp-num">{p.n}</span>
+                <h3>{p.t}</h3>
+                <p>{p.d}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="unidades" className="fp-units" aria-labelledby="unidades-titulo">
+          <div className="fp-units-inner">
+            <p className="fp-eyebrow">Onde estamos</p>
+            <h2 id="unidades-titulo">Escolha sua unidade.</h2>
+            <ul className="fp-grid">
+              {unidades.map((u, i) => (
+                <li key={u.slug} className="fp-card">
+                  <span className="fp-card-n">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{u.nome}</h3>
+                  <p className="fp-addr">{u.endereco}</p>
+                  <div className="fp-card-links">
+                    <a className="fp-btn fp-btn-red" href={pedido(u.slug)} target="_blank" rel="noopener noreferrer" aria-label={`Fazer pedido na unidade ${u.nome}`}><svg className="fp-cart" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4" /><circle cx="18" cy="20" r="1.4" /><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20.5 7H6" /></svg>Fazer pedido</a>
+                    <a className="fp-link" href={u.mapa} target="_blank" rel="noopener noreferrer" aria-label={`Ver a unidade ${u.nome} no mapa`}>Ver no mapa</a>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="fp-menu" aria-labelledby="menu-titulo">
+          <div className="fp-menu-inner">
+            <h2 id="menu-titulo">Prefere escolher antes?</h2>
+            <a className="fp-btn fp-btn-cream" href={CARDAPIO} target="_blank" rel="noopener noreferrer">Ver cardápio online</a>
+          </div>
+        </section>
+      </main>
+
+      <footer className="fp-foot">
+        <div className="fp-foot-row">
+          <span className="fp-logo-mask fp-logo-foot" role="img" aria-label="Forno Paulista Pizzaria" />
+          <nav aria-label="Rodapé">
+            <a href="#inicio">Início</a>
+            <a href="#unidades">Unidades</a>
+            <Link href="/">Grupo Forno</Link>
+          </nav>
+        </div>
+        <p className="fp-copy">
+          Forno Paulista Pizzaria é uma marca do Grupo Forno · © <Year /> Grupo Forno. Todos os direitos reservados.
+        </p>
+      </footer>
+    </div>
+  );
+}

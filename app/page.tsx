@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { MarcasReveal } from "./marcas-reveal";
 import { FadingRays } from "./fading-rays";
+import { Footer } from "./footer";
+import Link from "next/link";
 import { Navbar } from "./navbar";
 import { OrigemRays } from "./origem-rays";
 
@@ -21,12 +23,6 @@ const orgLd = {
   },
   contactPoint: { "@type": "ContactPoint", contactType: "customer service", email: "unidade.cd@grupofornopaulista.com", availableLanguage: "pt-BR" },
 };
-
-// Ano corrente, guardado em cache (compatível com cacheComponents).
-async function Year() {
-  "use cache";
-  return new Date().getFullYear();
-}
 
 const gestao = [
   { t: "Equipes", d: "Pessoas treinadas no mesmo padrão sustentam a qualidade em cada unidade, da cozinha ao atendimento." },
@@ -94,10 +90,24 @@ export default function Home() {
             <h2 id="marcas-titulo">Cada marca com sua identidade. Todas com o mesmo padrão.</h2>
             <div className="brands">
               <article className="brand brand-fp">
+                <Link href="/fornopaulista" className="brand-go" aria-label="Conheça a Forno Paulista Pizzaria">
+                  <span className="brand-go-chip" aria-hidden="true">
+                    <span className="brand-go-text">Conheça a pizzaria</span>
+                    <span className="brand-go-box">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                    </span>
+                  </span>
+                </Link>
                 <div className="brand-logo"><Image src="/brand/forno-paulista-logo-preto.svg" alt="Forno Paulista Pizzaria" width={753} height={176} /></div>
                 <p className="meta"><strong>4</strong> unidades em operação</p>
               </article>
               <article className="brand brand-ft">
+                <span className="brand-go-chip" aria-hidden="true">
+                  <span className="brand-go-text">Conheça a trattoria</span>
+                  <span className="brand-go-box">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                  </span>
+                </span>
                 <div className="brand-logo"><Image src="/brand/forno-trattoria-logo-preto-recorte.png" alt="Forno Trattoria" width={363} height={214} /></div>
                 <p className="meta"><span className="soon">Em breve</span> A próxima abertura do grupo</p>
               </article>
@@ -140,45 +150,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="foot">
-        <div className="foot-grid">
-          <Image src="/brand/grupo-forno-logo.svg" alt="Grupo Forno" width={955} height={162} className="logo" />
-          <nav aria-label="Rodapé">
-            <a href="#inicio">Início</a>
-            <a href="#origem">Origem</a>
-            <a href="#marcas">Marcas</a>
-            <a href="#gestao">Gestão</a>
-          </nav>
-        </div>
-        <div className="foot-contact">
-          <address>
-            <p className="fc-title">Sede e centro de distribuição</p>
-            <p>
-              Av. João XXIII, 4651 · Santa Isabel<br />
-              Teresina · PI · 64053-010
-            </p>
-            <p>
-              <a href="https://maps.app.goo.gl/g776jmK4B1W5pbGD9" target="_blank" rel="noopener noreferrer">Ver no mapa</a>
-              <span aria-hidden="true"> · </span>
-              <a href="mailto:unidade.cd@grupofornopaulista.com">unidade.cd@grupofornopaulista.com</a>
-            </p>
-          </address>
-          <iframe
-            className="fc-map"
-            title="Mapa: sede e centro de distribuição do Grupo Forno, Teresina"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3974.1472471776638!2d-42.7574286!3d-5.079871099999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x78e3b9a607522b5%3A0xf0fdadd8e1df52c2!2sCD%20GRUPO%20FORNO!5e0!3m2!1spt-BR!2sbr!4v1796299874200!5m2!1spt-BR!2sbr"
-            width="600"
-            height="300"
-            loading="lazy"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allowFullScreen
-          />
-        </div>
-        <div className="copy">
-          <p>Grupo Forno · Piauí, Brasil</p>
-          <p>© <Year /> Grupo Forno. Todos os direitos reservados.</p>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }
