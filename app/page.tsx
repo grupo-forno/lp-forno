@@ -11,6 +11,15 @@ const orgLd = {
   name: "Grupo Forno",
   url: `${SITE}/`,
   logo: `${SITE}/brand/grupo-forno-logo.svg`,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Av. João XXIII, 4651, Santa Isabel",
+    addressLocality: "Teresina",
+    addressRegion: "PI",
+    postalCode: "64053-010",
+    addressCountry: "BR",
+  },
+  contactPoint: { "@type": "ContactPoint", contactType: "customer service", email: "unidade.cd@grupofornopaulista.com", availableLanguage: "pt-BR" },
 };
 
 // Ano corrente, guardado em cache (compatível com cacheComponents).
@@ -65,7 +74,7 @@ export default function Home() {
             <p className="origem-year">2017</p>
             <h2 id="origem-titulo">Foi na Forno Paulista que tudo começou.</h2>
             <p className="origem-text">
-              A Forno Paulista Pizzaria abriu em 2017 e hoje conta com três unidades em operação. Da experiência de expandir a pizzaria nasceu o Grupo Forno, a holding piauiense que hoje reúne a Forno Paulista e a Forno Trattoria.
+              A Forno Paulista Pizzaria abriu em 2017 e hoje conta com quatro unidades em operação. Da experiência de expandir a pizzaria nasceu o Grupo Forno, a holding piauiense que hoje reúne a Forno Paulista e a Forno Trattoria.
             </p>
             <p className="origem-link">
               <span className="ol-name">Forno Paulista Pizzaria</span>
@@ -86,7 +95,7 @@ export default function Home() {
             <div className="brands">
               <article className="brand brand-fp">
                 <div className="brand-logo"><Image src="/brand/forno-paulista-logo-preto.svg" alt="Forno Paulista Pizzaria" width={753} height={176} /></div>
-                <p className="meta"><strong>3</strong> unidades em operação</p>
+                <p className="meta"><strong>4</strong> unidades em operação</p>
               </article>
               <article className="brand brand-ft">
                 <div className="brand-logo"><Image src="/brand/forno-trattoria-logo-preto-recorte.png" alt="Forno Trattoria" width={363} height={214} /></div>
@@ -140,6 +149,30 @@ export default function Home() {
             <a href="#marcas">Marcas</a>
             <a href="#gestao">Gestão</a>
           </nav>
+        </div>
+        <div className="foot-contact">
+          <address>
+            <p className="fc-title">Sede e centro de distribuição</p>
+            <p>
+              Av. João XXIII, 4651 · Santa Isabel<br />
+              Teresina · PI · 64053-010
+            </p>
+            <p>
+              <a href="https://maps.app.goo.gl/g776jmK4B1W5pbGD9" target="_blank" rel="noopener noreferrer">Ver no mapa</a>
+              <span aria-hidden="true"> · </span>
+              <a href="mailto:unidade.cd@grupofornopaulista.com">unidade.cd@grupofornopaulista.com</a>
+            </p>
+          </address>
+          <iframe
+            className="fc-map"
+            title="Mapa: sede e centro de distribuição do Grupo Forno, Teresina"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3974.1472471776638!2d-42.7574286!3d-5.079871099999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x78e3b9a607522b5%3A0xf0fdadd8e1df52c2!2sCD%20GRUPO%20FORNO!5e0!3m2!1spt-BR!2sbr!4v1796299874200!5m2!1spt-BR!2sbr"
+            width="600"
+            height="300"
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
         </div>
         <div className="copy">
           <p>Grupo Forno · Piauí, Brasil</p>

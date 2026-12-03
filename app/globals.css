@@ -82,9 +82,14 @@ h3 { font-size: 1.3rem; font-weight: 500; line-height: 1.3; }
   display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: center; gap: clamp(24px, 4vw, 64px);
 }
 .hero-kicker { color: var(--orange); font-size: 13px; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; margin-bottom: 18px; }
-h1 { max-width: 13ch; text-wrap: balance; font-size: clamp(2.5rem, 5.6vw, 5.6rem); line-height: .98; font-weight: 600; letter-spacing: -.035em; }
+h1 { font-family: var(--font-display), var(--font-outfit), system-ui, sans-serif; max-width: 12.6ch; text-wrap: balance; font-size: clamp(2.6rem, 6vw, 5.6rem); line-height: 1.02; font-weight: 700; letter-spacing: -.005em; }
 h1 em { font-style: normal; color: var(--orange); }
 .lead { color: var(--muted); font-size: clamp(1.05rem, 1.4vw, 1.25rem); max-width: 30em; margin-top: 22px; }
+/* a coluna de texto tem a largura do título; a descrição acompanha (width:0 + min-width:100% não alarga a coluna) */
+@media (min-width: 821px) {
+  .hero-copy { width: fit-content; max-width: 100%; }
+  .hero-copy .lead { width: 0; min-width: 100%; text-wrap: pretty; }
+}
 .btn {
   display: inline-block; margin-top: 28px; padding: 16px 30px; background: var(--orange); color: #000;
   font-weight: 600; letter-spacing: .03em; transition: background .2s, color .2s;
@@ -136,16 +141,19 @@ h1 em { font-style: normal; color: var(--orange); }
 .marcas-inner { max-width: var(--max); margin-inline: auto; }
 .marcas .eyebrow { color: #000; }
 .marcas h2 { max-width: 18ch; }
-.brands { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: clamp(48px, 7vw, 96px); border-top: 1px solid rgba(0,0,0,.35); }
+.brands { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin-top: clamp(32px, 4.5vw, 60px); border-top: 1px solid rgba(0,0,0,.35); }
 .brand { padding: clamp(28px, 4vw, 48px) 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; }
-.brand-logo { height: 120px; display: flex; align-items: center; justify-content: center; }
-.brand-fp { padding-right: clamp(24px, 5vw, 72px); border-right: 1px solid rgba(0,0,0,.35); }
-.brand-fp img { width: min(100%, 320px); height: auto; }
-.brand-ft { padding-left: clamp(24px, 5vw, 72px); }
-.brand-ft img { width: 165px; height: auto; }
-.meta { font-size: 1.15rem; display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; font-weight: 400; }
+.brands { align-items: stretch; }
+.brand-logo { height: 130px; display: flex; align-items: center; justify-content: center; }
+.brand { padding-inline: clamp(24px, 5vw, 72px); }
+.brand-fp { border-right: 1px solid rgba(0,0,0,.35); }
+.brand-fp img { width: min(100%, 300px); height: auto; }
+.brand-ft img { width: 190px; height: auto; }
+.meta { font-size: 1.15rem; display: flex; gap: 14px; align-items: baseline; justify-content: center; flex-wrap: wrap; font-weight: 400; }
+/* mesma altura de linha nos dois status: o 3rem do número também vira "régua" na Trattoria */
+.brand-ft .meta::before { content: "\200b"; font-size: 3rem; line-height: 1; font-weight: 600; margin-right: -14px; }
 .meta strong { font-size: 3rem; line-height: 1; font-weight: 600; letter-spacing: -.03em; }
-.soon { color: var(--orange); background: #000; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; padding: 5px 10px; }
+.soon { color: var(--orange); background: #000; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; padding: 5px 10px; transform: translateY(-2px); }
 
 /* 4. Gestão */
 .gestao { background: var(--paper); color: var(--ink); padding: clamp(72px, 9vw, 120px) var(--pad); }
@@ -173,6 +181,12 @@ h1 em { font-style: normal; color: var(--orange); }
 /* Rodapé */
 .foot { background: var(--black); border-top: 1px solid var(--line); padding: 48px var(--pad) 32px; }
 .foot-grid { max-width: var(--max); margin-inline: auto; display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
+.foot-contact { max-width: var(--max); margin: 40px auto 0; color: var(--muted); font-size: 14px; display: grid; grid-template-columns: 1fr minmax(0, 480px); gap: 24px 48px; align-items: start; }
+.foot-contact address { font-style: normal; display: grid; gap: 10px; }
+.fc-title { color: #fff; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; font-size: 13px; }
+.foot-contact a { color: #fff; border-bottom: 1px solid var(--line); transition: border-color .2s; }
+.foot-contact a:hover { border-color: var(--orange); }
+.fc-map { width: 100%; height: 220px; border: 0; border-radius: 12px; filter: grayscale(1) invert(.9) contrast(.9); }
 .copy { max-width: var(--max); margin: 40px auto 0; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 24px; }
 
 /* ===== Movimento ===== */
@@ -234,11 +248,14 @@ h1 em { font-style: normal; color: var(--orange); }
   .btn { display: block; text-align: center; }
   .origem-rays { width: 92vw; right: -24%; bottom: -8%; opacity: .16; }
   .brands { grid-template-columns: 1fr; }
+  .brand { padding-inline: 0; align-items: flex-start; text-align: left; }
+  .brand-logo, .meta { justify-content: flex-start; }
   .brand-fp { padding-right: 0; border-right: 0; border-bottom: 1px solid rgba(0,0,0,.35); }
-  .brand-ft { padding-left: 0; }
-  .brand-logo { height: 96px; }
+  .brand { gap: 20px; padding-block: 28px; }
+  .brand-logo { height: auto; }
   .brand-fp img { width: min(100%, 236px); }
-  .brand-ft img { width: 132px; }
+  .brand-ft img { width: 150px; }
+  .brand-ft .meta::before { display: none; }
   .gestao-list { grid-template-columns: 1fr; }
   .gestao-list li, .gestao-list li + li { padding: 24px 0 28px; }
   .gestao-cd { margin-top: 8px; }
@@ -246,5 +263,6 @@ h1 em { font-style: normal; color: var(--orange); }
   .pilares-inner, .pilares ul { grid-template-columns: 1fr; }
   .pilares ul { gap: 32px; }
   .copy { flex-direction: column; }
+  .foot-contact { grid-template-columns: 1fr; }
   .foot-grid { flex-direction: column; align-items: flex-start; }
 }
