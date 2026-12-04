@@ -102,12 +102,14 @@ export default function Home() {
                 <p className="meta"><strong>4</strong> unidades em operação</p>
               </article>
               <article className="brand brand-ft">
-                <span className="brand-go-chip" aria-hidden="true">
-                  <span className="brand-go-text">Conheça a trattoria</span>
-                  <span className="brand-go-box">
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                <Link href="/fornotrattoria" className="brand-go" aria-label="Conheça a Forno Trattoria">
+                  <span className="brand-go-chip" aria-hidden="true">
+                    <span className="brand-go-text">Conheça a trattoria</span>
+                    <span className="brand-go-box">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                    </span>
                   </span>
-                </span>
+                </Link>
                 <div className="brand-logo"><Image src="/brand/forno-trattoria-logo-preto-recorte.png" alt="Forno Trattoria" width={363} height={214} /></div>
                 <p className="meta"><span className="soon">Em breve</span> A próxima abertura do grupo</p>
               </article>

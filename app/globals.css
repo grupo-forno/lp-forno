@@ -209,7 +209,7 @@ h1 em { font-style: normal; color: var(--orange); }
 .brand:has(.brand-go:focus-visible) .brand-go-text { opacity: 1; transform: none; }
 .brand-go:focus-visible { outline: none; }
 .brand:has(.brand-go:focus-visible) { outline: 2px solid #000; outline-offset: -6px; }
-@media (max-width: 820px) { .brand-go-text { display: none; } .brand-go-chip { top: 20px; right: 0; } .brand-ft .brand-go-chip { display: none; } /* sem página ainda: só desktop */ }
+@media (max-width: 820px) { .brand-go-text { display: none; } .brand-go-chip { top: 20px; right: 0; } }
 
 /* ===== Página Forno Paulista (identidade própria: vinho, vermelho vivo e off-white) ===== */
 .fp {
